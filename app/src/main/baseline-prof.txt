@@ -1,0 +1,3 @@
+HSPLcom/kurumi/hentai/HentaiApplication;->onCreate()V
+HSPLcom/kurumi/hentai/MainActivity;-><init>()V
+HSPLcom/kurumi/hentai/MainActivity;->onCreate(Landroid/os/Bundle;)V
