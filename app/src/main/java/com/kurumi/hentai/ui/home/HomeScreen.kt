@@ -105,6 +105,10 @@ fun HomeScreen(
         label = "homeAmbient",
     )
 
+    // Offline or a failed catalogue request leaves nothing to browse, so the tabs stay hidden
+    // and the error pane is the whole page.
+    val loadFailed = state.error != null && state.videos.isEmpty()
+
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         state = gridState,
@@ -142,20 +146,22 @@ fun HomeScreen(
             fullSpanItem(key = "hero-skeleton") { HomeHeroSkeleton() }
         }
 
-        fullSpanItem(key = "tabs") {
-            BrowseTabs(
-                feed = state.feed,
-                category = state.category,
-                genres = state.categories,
-                onFeed = viewModel::selectFeed,
-                onGenre = viewModel::selectCategory,
-            )
+        if (!loadFailed) {
+            fullSpanItem(key = "tabs") {
+                BrowseTabs(
+                    feed = state.feed,
+                    category = state.category,
+                    genres = state.categories,
+                    onFeed = viewModel::selectFeed,
+                    onGenre = viewModel::selectCategory,
+                )
+            }
         }
 
         when {
             state.isInitialLoading -> videoSkeletons(count = 6)
 
-            state.error != null && state.videos.isEmpty() -> fullSpanItem(key = "error") {
+            loadFailed -> fullSpanItem(key = "error") {
                 ErrorPane(message = state.error.orEmpty(), onRetry = viewModel::retry)
             }
 
