@@ -48,6 +48,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -58,6 +59,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
+import com.kurumi.hentai.R
 import com.kurumi.hentai.ui.icons.HentaiIcons
 import kotlinx.coroutines.delay
 
@@ -176,7 +178,7 @@ fun PlayerScreen(viewModel: PlayerViewModel, onBack: () -> Unit) {
         SeekHintOverlay(
             side = seekHintSide,
             visible = seekHintVisible,
-            label = "${SEEK_STEP_MS / 1000} s",
+            label = stringResource(R.string.player_seek_hint, SEEK_STEP_MS / 1000),
             modifier = Modifier.fillMaxSize(),
         )
 
@@ -208,8 +210,10 @@ fun PlayerScreen(viewModel: PlayerViewModel, onBack: () -> Unit) {
                                 containerColor = MaterialTheme.colorScheme.primary,
                                 contentColor = Color.White,
                             ),
-                        ) { Text("Retry") }
-                        TextButton(onClick = onBack) { Text("Back", color = MaterialTheme.colorScheme.onBackground) }
+                        ) { Text(stringResource(R.string.action_retry)) }
+                        TextButton(onClick = onBack) {
+                            Text(stringResource(R.string.action_back), color = MaterialTheme.colorScheme.onBackground)
+                        }
                     }
                 }
             }
@@ -313,7 +317,7 @@ fun PlayerScreen(viewModel: PlayerViewModel, onBack: () -> Unit) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = HentaiIcons.Lock,
-                            contentDescription = "Unlock player",
+                            contentDescription = stringResource(R.string.player_unlock),
                             tint = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.size(22.dp),
                         )

@@ -168,7 +168,7 @@ class EmbedPlayerController(
             ) {
                 if (request?.isForMainFrame == true) {
                     loading.visibility = View.GONE
-                    Toast.makeText(activity, "Player failed to load", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(activity, activity.getString(R.string.player_failed_to_load), Toast.LENGTH_SHORT).show()
                 }
             }
 

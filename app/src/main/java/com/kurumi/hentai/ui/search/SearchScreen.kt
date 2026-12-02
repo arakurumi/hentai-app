@@ -22,10 +22,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.kurumi.hentai.R
 import com.kurumi.hentai.ui.components.EmptyPane
 import com.kurumi.hentai.ui.components.ErrorPane
 import com.kurumi.hentai.ui.components.LibraryLayout
@@ -47,7 +49,7 @@ fun SearchScreen(
             .statusBarsPadding(),
     ) {
         ScreenHeader(
-            title = "Search",
+            title = stringResource(R.string.search_title),
             modifier = Modifier.padding(
                 start = LibraryLayout.ScreenInset,
                 end = LibraryLayout.ScreenInset,
@@ -61,7 +63,7 @@ fun SearchScreen(
             singleLine = true,
             placeholder = {
                 Text(
-                    text = "Search videos",
+                    text = stringResource(R.string.search_placeholder),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -78,7 +80,7 @@ fun SearchScreen(
                     IconButton(onClick = { viewModel.onQueryChange("") }) {
                         Icon(
                             imageVector = HentaiIcons.Close,
-                            contentDescription = "Clear search",
+                            contentDescription = stringResource(R.string.search_clear),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -109,8 +111,8 @@ fun SearchScreen(
         Box(Modifier.weight(1f).padding(top = LibraryLayout.HeaderGap)) {
             when {
                 state.query.isBlank() -> EmptyPane(
-                    title = "Find something to watch",
-                    message = "Search by title. Results update as you type.",
+                    title = stringResource(R.string.search_prompt_title),
+                    message = stringResource(R.string.search_prompt),
                 )
 
                 state.isLoading -> LazyVerticalGrid(
@@ -130,8 +132,8 @@ fun SearchScreen(
                 state.error != null -> ErrorPane(message = state.error.orEmpty(), onRetry = viewModel::retry)
 
                 state.results.isEmpty() && state.hasSearched -> EmptyPane(
-                    title = "No results",
-                    message = "Nothing matched \"${state.query.trim()}\". Try a different title.",
+                    title = stringResource(R.string.search_no_results_title),
+                    message = stringResource(R.string.search_no_results, state.query.trim()),
                 )
 
                 else -> LazyVerticalGrid(

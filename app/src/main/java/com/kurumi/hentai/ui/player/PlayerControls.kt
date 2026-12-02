@@ -41,11 +41,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kurumi.hentai.R
 import com.kurumi.hentai.core.util.formatDuration
 import com.kurumi.hentai.ui.icons.HentaiIcons
 
@@ -66,7 +68,7 @@ internal fun PlayerTopBar(
     ) {
         CompactIconButton(
             icon = HentaiIcons.Back,
-            contentDescription = "Back",
+            contentDescription = stringResource(R.string.action_back),
             onClick = onBack,
             containerSize = 34.dp,
             iconSize = 21.dp,
@@ -83,7 +85,7 @@ internal fun PlayerTopBar(
         )
         CompactIconButton(
             icon = HentaiIcons.Lock,
-            contentDescription = "Lock screen",
+            contentDescription = stringResource(R.string.player_lock_screen),
             onClick = onLock,
             containerSize = 34.dp,
             iconSize = 20.dp,
@@ -107,7 +109,7 @@ internal fun CenterControls(
     ) {
         SeekStepButton(
             icon = HentaiIcons.Rewind,
-            contentDescription = "Rewind 10 seconds",
+            contentDescription = stringResource(R.string.player_rewind_10),
             onClick = onRewind,
         )
         PlayPauseButton(
@@ -117,7 +119,7 @@ internal fun CenterControls(
         )
         SeekStepButton(
             icon = HentaiIcons.Forward,
-            contentDescription = "Forward 10 seconds",
+            contentDescription = stringResource(R.string.player_forward_10),
             onClick = onForward,
         )
     }
@@ -173,11 +175,13 @@ private fun PlayPauseButton(
                 isPlaying -> HentaiIcons.PauseBold
                 else -> HentaiIcons.PlayBold
             },
-            contentDescription = when {
-                hasEnded -> "Replay"
-                isPlaying -> "Pause"
-                else -> "Play"
-            },
+            contentDescription = stringResource(
+                when {
+                    hasEnded -> R.string.player_replay
+                    isPlaying -> R.string.player_pause
+                    else -> R.string.action_play
+                },
+            ),
             tint = Color.White,
             modifier = Modifier.size(40.dp),
         )
@@ -287,14 +291,18 @@ internal fun PlayerBottomControls(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
-                text = "${formatDuration(displayPosition)} / ${formatDuration(duration)}",
+                text = stringResource(
+                    R.string.player_time_progress,
+                    formatDuration(displayPosition),
+                    formatDuration(duration),
+                ),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onBackground,
             )
             Spacer(Modifier.weight(1f))
             CompactIconButton(
                 icon = if (isLandscape) HentaiIcons.FullscreenExit else HentaiIcons.Fullscreen,
-                contentDescription = "Toggle fullscreen",
+                contentDescription = stringResource(R.string.player_toggle_fullscreen),
                 onClick = onToggleOrientation,
                 containerSize = 32.dp,
                 iconSize = 18.dp,

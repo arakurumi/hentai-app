@@ -28,8 +28,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.kurumi.hentai.R
 import com.kurumi.hentai.core.preferences.AppLockCredential
 import com.kurumi.hentai.core.preferences.AppLockHasher
 import com.kurumi.hentai.core.preferences.LockType
@@ -47,6 +49,13 @@ fun AppLockGate(credential: AppLockCredential, onUnlocked: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     var clearSignal by remember { mutableStateOf(0) }
 
+    val wrongCode = stringResource(R.string.lock_error_wrong_code)
+    val gateSubtitle = if (credential.type == LockType.PATTERN) {
+        stringResource(R.string.lock_gate_subtitle_pattern)
+    } else {
+        stringResource(R.string.lock_gate_subtitle_pin)
+    }
+
     val submit: (String) -> Unit = { secret ->
         if (!busy) {
             busy = true
@@ -59,7 +68,7 @@ fun AppLockGate(credential: AppLockCredential, onUnlocked: () -> Unit) {
                 if (verified) {
                     onUnlocked()
                 } else {
-                    error = "Wrong code. Try again."
+                    error = wrongCode
                     clearSignal += 1
                 }
             }
@@ -67,12 +76,8 @@ fun AppLockGate(credential: AppLockCredential, onUnlocked: () -> Unit) {
     }
 
     LockSurface(
-        title = "Hentai is locked",
-        subtitle = if (credential.type == LockType.PATTERN) {
-            "Draw your pattern to continue"
-        } else {
-            "Enter your PIN to continue"
-        },
+        title = stringResource(R.string.lock_gate_title),
+        subtitle = gateSubtitle,
         error = error,
     ) {
         SecretEntry(
@@ -111,6 +116,9 @@ fun AppLockSetupScreen(
     var busy by remember { mutableStateOf(false) }
     var clearSignal by remember { mutableStateOf(0) }
 
+    val wrongCode = stringResource(R.string.lock_error_wrong_code)
+    val mismatch = stringResource(R.string.lock_error_mismatch)
+
     val submit: (String) -> Unit = submit@{ secret ->
         if (busy) return@submit
         when (step) {
@@ -123,7 +131,7 @@ fun AppLockSetupScreen(
                     }
                     busy = false
                     if (!verified) {
-                        error = "Wrong code. Try again."
+                        error = wrongCode
                         clearSignal += 1
                     } else if (disableAfterVerify) {
                         onDisable()
@@ -145,7 +153,7 @@ fun AppLockSetupScreen(
                     onSave(type, first)
                 } else {
                     first = ""
-                    error = "Codes don't match. Start again."
+                    error = mismatch
                     step = Step.ENTER
                     clearSignal += 1
                 }
@@ -156,25 +164,33 @@ fun AppLockSetupScreen(
     }
 
     val title = when (step) {
-        Step.VERIFY -> "Enter current code"
-        Step.CHOOSE -> "Choose a lock"
-        Step.ENTER -> "Create your ${type.label}"
-        Step.CONFIRM -> "Confirm your ${type.label}"
+        Step.VERIFY -> stringResource(R.string.lock_enter_current_code)
+        Step.CHOOSE -> stringResource(R.string.lock_choose_a_lock)
+        Step.ENTER -> stringResource(
+            if (type == LockType.PATTERN) R.string.lock_create_pattern_title else R.string.lock_create_pin_title,
+        )
+        Step.CONFIRM -> stringResource(
+            if (type == LockType.PATTERN) R.string.lock_confirm_pattern_title else R.string.lock_confirm_pin_title,
+        )
     }
     val subtitle = when (step) {
-        Step.VERIFY -> "Verify it's you before changing the app lock."
-        Step.CHOOSE -> "Use a 4-digit PIN or draw a pattern."
-        Step.ENTER -> if (type == LockType.PATTERN) {
-            "Connect at least 4 dots, then lift your finger."
-        } else {
-            "Enter 4 digits."
-        }
+        Step.VERIFY -> stringResource(R.string.lock_verify_subtitle)
+        Step.CHOOSE -> stringResource(R.string.lock_choose_subtitle)
+        Step.ENTER -> stringResource(
+            if (type == LockType.PATTERN) {
+                R.string.lock_enter_pattern_subtitle
+            } else {
+                R.string.lock_enter_pin_subtitle
+            },
+        )
 
-        Step.CONFIRM -> if (type == LockType.PATTERN) {
-            "Draw the same pattern again."
-        } else {
-            "Enter the same PIN again."
-        }
+        Step.CONFIRM -> stringResource(
+            if (type == LockType.PATTERN) {
+                R.string.lock_confirm_pattern_subtitle
+            } else {
+                R.string.lock_confirm_pin_subtitle
+            },
+        )
     }
 
     LockSurface(
@@ -187,12 +203,12 @@ fun AppLockSetupScreen(
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     FilterPill(
-                        text = "PIN",
+                        text = stringResource(R.string.lock_type_pin),
                         selected = type == LockType.PIN,
                         onClick = { type = LockType.PIN },
                     )
                     FilterPill(
-                        text = "Pattern",
+                        text = stringResource(R.string.lock_type_pattern),
                         selected = type == LockType.PATTERN,
                         onClick = { type = LockType.PATTERN },
                     )
@@ -206,7 +222,7 @@ fun AppLockSetupScreen(
                     },
                     modifier = Modifier.fillMaxWidth(0.7f).height(48.dp),
                 ) {
-                    Text("Continue")
+                    Text(stringResource(R.string.lock_continue))
                 }
             }
         } else {
@@ -272,7 +288,7 @@ private fun LockSurface(
                 IconButton(onClick = onBack, modifier = Modifier.padding(4.dp)) {
                     Icon(
                         imageVector = HentaiIcons.Back,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.action_back),
                         tint = MaterialTheme.colorScheme.onBackground,
                     )
                 }
@@ -324,7 +340,7 @@ private fun LockSurface(
         }
 
         Text(
-            text = "Locking happens when the app goes to the background.",
+            text = stringResource(R.string.lock_footer),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
             textAlign = TextAlign.Center,
@@ -334,9 +350,3 @@ private fun LockSurface(
 }
 
 private enum class Step { VERIFY, CHOOSE, ENTER, CONFIRM }
-
-private val LockType.label: String
-    get() = when (this) {
-        LockType.PATTERN -> "pattern"
-        else -> "PIN"
-    }

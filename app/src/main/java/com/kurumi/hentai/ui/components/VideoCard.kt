@@ -35,10 +35,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
+import com.kurumi.hentai.R
 import com.kurumi.hentai.domain.model.Video
 import com.kurumi.hentai.ui.icons.HentaiIcons
 import com.kurumi.hentai.core.util.formatDuration
@@ -114,7 +117,7 @@ fun VideoCard(
                 ) {
                     Icon(
                         imageVector = HentaiIcons.Trash,
-                        contentDescription = "Remove",
+                        contentDescription = stringResource(R.string.action_remove),
                         tint = Color.White,
                         modifier = Modifier.padding(top = 8.dp, end = 8.dp).size(15.dp),
                     )
@@ -166,8 +169,13 @@ fun VideoCard(
                 overflow = TextOverflow.Ellipsis,
             )
             if (video.viewCount > 0) {
+                val views = pluralStringResource(
+                    R.plurals.video_views,
+                    video.viewCount.toInt(),
+                    formatViewCount(video.viewCount),
+                )
                 Text(
-                    text = "  ·  ${formatViewCount(video.viewCount)} views",
+                    text = "  ·  $views",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

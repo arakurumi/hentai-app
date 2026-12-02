@@ -17,8 +17,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.kurumi.hentai.R
 import com.kurumi.hentai.domain.model.toVideoStub
 import com.kurumi.hentai.ui.components.EmptyPane
 import com.kurumi.hentai.ui.components.IncognitoBanner
@@ -52,12 +55,16 @@ fun HistoryScreen(
     ) {
         fullSpanItem(key = "title") {
             ScreenHeader(
-                title = "History",
-                subtitle = if (history.isNotEmpty()) "${history.size} watched" else null,
+                title = stringResource(R.string.history_title),
+                subtitle = if (history.isNotEmpty()) {
+                    pluralStringResource(R.plurals.history_watched, history.size, history.size)
+                } else {
+                    null
+                },
                 action = {
                     if (history.isNotEmpty()) {
                         TextButton(onClick = { confirmClear = true }) {
-                            Text("Clear", color = MaterialTheme.colorScheme.primary)
+                            Text(stringResource(R.string.action_clear), color = MaterialTheme.colorScheme.primary)
                         }
                     }
                 },
@@ -66,18 +73,22 @@ fun HistoryScreen(
 
         if (incognito) {
             fullSpanItem(key = "incognito") {
-                IncognitoBanner("Watch history is not saved while anonymous mode is on.")
+                IncognitoBanner(stringResource(R.string.history_banner_anonymous))
             }
         }
 
         if (history.isEmpty()) {
             fullSpanItem(key = "empty") {
                 EmptyPane(
-                    title = if (incognito) "Anonymous mode is on" else "No watch history",
-                    message = if (incognito) {
-                        "Watch history is not saved while anonymous mode is enabled. Turn it off in Settings to keep your progress."
+                    title = if (incognito) {
+                        stringResource(R.string.state_anonymous_mode_title)
                     } else {
-                        "Videos you play show up here with your progress, so you can pick up where you left off."
+                        stringResource(R.string.history_empty_title)
+                    },
+                    message = if (incognito) {
+                        stringResource(R.string.history_empty_anonymous)
+                    } else {
+                        stringResource(R.string.history_empty)
                     },
                 )
             }
@@ -98,10 +109,10 @@ fun HistoryScreen(
         AlertDialog(
             onDismissRequest = { confirmClear = false },
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            title = { Text("Clear watch history?") },
+            title = { Text(stringResource(R.string.history_clear_title)) },
             text = {
                 Text(
-                    text = "Saved playback positions will be removed from this device.",
+                    text = stringResource(R.string.history_clear_message),
                     style = MaterialTheme.typography.bodySmall,
                 )
             },
@@ -109,10 +120,10 @@ fun HistoryScreen(
                 TextButton(onClick = {
                     confirmClear = false
                     viewModel.clearAll()
-                }) { Text("Clear", color = MaterialTheme.colorScheme.primary) }
+                }) { Text(stringResource(R.string.action_clear), color = MaterialTheme.colorScheme.primary) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmClear = false }) { Text("Cancel") }
+                TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.action_cancel)) }
             },
         )
     }

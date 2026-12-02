@@ -19,9 +19,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kurumi.hentai.R
 
 /**
  * One-time age assurance gate. Persisted in DataStore, so it is asked once per
@@ -39,13 +41,13 @@ fun AgeGateScreen(onConfirm: () -> Unit, onExit: () -> Unit) {
         verticalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
     ) {
         Text(
-            text = "Hentai",
+            text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.titleLarge.copy(letterSpacing = 1.2.sp),
             color = MaterialTheme.colorScheme.onBackground,
         )
         Spacer(Modifier.height(22.dp))
         Text(
-            text = "18+",
+            text = stringResource(R.string.age_gate_badge),
             fontSize = 56.sp,
             lineHeight = 58.sp,
             fontWeight = FontWeight.Bold,
@@ -53,19 +55,19 @@ fun AgeGateScreen(onConfirm: () -> Unit, onExit: () -> Unit) {
         )
         Spacer(Modifier.height(6.dp))
         Text(
-            text = "Adults only",
+            text = stringResource(R.string.age_gate_title),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.onBackground,
         )
         Spacer(Modifier.height(12.dp))
         Text(
-            text = "Hentai streams adult video content. You must be at least 18 years old — or the age of majority where you live, whichever is higher — to continue.",
+            text = stringResource(R.string.age_gate_body),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "All content is intended for adults and depicts clearly adult fictional performers. Content involving minors is not permitted.",
+            text = stringResource(R.string.age_gate_note),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -79,18 +81,18 @@ fun AgeGateScreen(onConfirm: () -> Unit, onExit: () -> Unit) {
                 contentColor = Color.White,
             ),
         ) {
-            Text("I am 18 or older", style = MaterialTheme.typography.labelLarge)
+            Text(stringResource(R.string.age_gate_confirm), style = MaterialTheme.typography.labelLarge)
         }
         Spacer(Modifier.height(4.dp))
         TextButton(
             onClick = onExit,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            Text("Exit", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(stringResource(R.string.age_gate_exit), color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(20.dp))
         Text(
-            text = "No account is required. Favorites and history stay on this device.",
+            text = stringResource(R.string.age_gate_footer),
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.align(Alignment.CenterHorizontally),

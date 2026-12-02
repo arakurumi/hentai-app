@@ -36,12 +36,15 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.kurumi.hentai.R
 import com.kurumi.hentai.domain.model.Video
 import com.kurumi.hentai.ui.components.DetailSkeleton
 import com.kurumi.hentai.ui.components.ErrorPane
@@ -141,7 +144,7 @@ private fun DetailContent(
                 ) {
                     OverlayIconButton(
                         icon = HentaiIcons.Back,
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.action_back),
                         onClick = onBack,
                     )
                 }
@@ -153,7 +156,9 @@ private fun DetailContent(
                 ) {
                     OverlayIconButton(
                         icon = if (isFavorite) HentaiIcons.HeartFilled else HentaiIcons.Heart,
-                        contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites",
+                        contentDescription = stringResource(
+                            if (isFavorite) R.string.detail_remove_from_favorites else R.string.detail_add_to_favorites,
+                        ),
                         onClick = onToggleFavorite,
                         tint = if (isFavorite) MaterialTheme.colorScheme.primary else Color.White,
                     )
@@ -207,9 +212,9 @@ private fun DetailContent(
                     Spacer(Modifier.width(8.dp))
                     Text(
                         text = if (resumePositionMs > 0L) {
-                            "Resume from ${formatDuration(resumePositionMs)}"
+                            stringResource(R.string.detail_resume_from, formatDuration(resumePositionMs))
                         } else {
-                            "Play"
+                            stringResource(R.string.action_play)
                         },
                         style = MaterialTheme.typography.labelLarge,
                     )
@@ -227,7 +232,7 @@ private fun DetailContent(
                 if (video.releaseDate.isNotBlank()) {
                     Spacer(Modifier.height(14.dp))
                     Text(
-                        text = "Published ${formatReleaseDate(video.releaseDate)}",
+                        text = stringResource(R.string.detail_published, formatReleaseDate(video.releaseDate)),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                     )
@@ -239,7 +244,7 @@ private fun DetailContent(
             item(key = "related") {
                 Column(modifier = Modifier.padding(bottom = 28.dp)) {
                     Text(
-                        text = "More like this",
+                        text = stringResource(R.string.detail_more_like_this),
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 10.dp),
@@ -262,15 +267,28 @@ private fun DetailContent(
     }
 }
 
-private fun metaLine(video: Video): String = buildList {
-    video.category.takeIf { it.isNotBlank() }?.let { add(it) }
-    if (video.viewCount > 0L) add("${formatViewCount(video.viewCount)} views")
-}.joinToString("  ·  ")
+@Composable
+private fun metaLine(video: Video): String {
+    val views = if (video.viewCount > 0L) {
+        pluralStringResource(
+            R.plurals.video_views,
+            video.viewCount.toInt(),
+            formatViewCount(video.viewCount),
+        )
+    } else {
+        null
+    }
+    return listOfNotNull(video.category.takeIf { it.isNotBlank() }, views).joinToString("  ·  ")
+}
 
 @Composable
 private fun TopBackButton(onBack: () -> Unit, modifier: Modifier = Modifier) {
     IconButton(onClick = onBack, modifier = modifier.padding(4.dp)) {
-        Icon(HentaiIcons.Back, contentDescription = "Back", tint = MaterialTheme.colorScheme.onBackground)
+        Icon(
+            HentaiIcons.Back,
+            contentDescription = stringResource(R.string.action_back),
+            tint = MaterialTheme.colorScheme.onBackground,
+        )
     }
 }
 

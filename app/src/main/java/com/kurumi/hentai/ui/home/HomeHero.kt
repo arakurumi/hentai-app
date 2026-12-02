@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -43,6 +44,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
+import com.kurumi.hentai.R
 import com.kurumi.hentai.domain.model.Video
 import com.kurumi.hentai.ui.icons.HentaiIcons
 import kotlinx.coroutines.delay
@@ -210,7 +212,7 @@ private fun HeroCard(video: Video, onClick: () -> Unit) {
                     modifier = Modifier.size(16.dp),
                 )
                 Spacer(Modifier.width(6.dp))
-                Text(text = "Watch now", style = MaterialTheme.typography.labelLarge)
+                Text(text = stringResource(R.string.home_watch_now), style = MaterialTheme.typography.labelLarge)
             }
         }
     }

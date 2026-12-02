@@ -17,8 +17,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.kurumi.hentai.R
 import com.kurumi.hentai.ui.components.EmptyPane
 import com.kurumi.hentai.ui.components.IncognitoBanner
 import com.kurumi.hentai.ui.components.LibraryLayout
@@ -52,12 +55,16 @@ fun FavoritesScreen(
     ) {
         fullSpanItem(key = "title") {
             ScreenHeader(
-                title = "Favorites",
-                subtitle = if (showCount) "${favorites.size} saved" else null,
+                title = stringResource(R.string.favorites_title),
+                subtitle = if (showCount) {
+                    pluralStringResource(R.plurals.favorites_saved, favorites.size, favorites.size)
+                } else {
+                    null
+                },
                 action = {
                     if (showCount) {
                         TextButton(onClick = { confirmClear = true }) {
-                            Text("Clear", color = MaterialTheme.colorScheme.primary)
+                            Text(stringResource(R.string.action_clear), color = MaterialTheme.colorScheme.primary)
                         }
                     }
                 },
@@ -66,19 +73,19 @@ fun FavoritesScreen(
 
         if (incognito) {
             fullSpanItem(key = "incognito") {
-                IncognitoBanner("Favorites are hidden while anonymous mode is on.")
+                IncognitoBanner(stringResource(R.string.favorites_banner_anonymous))
             }
             fullSpanItem(key = "empty") {
                 EmptyPane(
-                    title = "Anonymous mode is on",
-                    message = "Favorites are hidden while anonymous mode is enabled. Turn it off in Settings to see your saved videos.",
+                    title = stringResource(R.string.state_anonymous_mode_title),
+                    message = stringResource(R.string.favorites_empty_anonymous),
                 )
             }
         } else if (favorites.isEmpty()) {
             fullSpanItem(key = "empty") {
                 EmptyPane(
-                    title = "No favorites yet",
-                    message = "Open a video and tap the heart to keep it here. Favorites are stored on this device.",
+                    title = stringResource(R.string.favorites_empty_title),
+                    message = stringResource(R.string.favorites_empty),
                 )
             }
         } else {
@@ -97,10 +104,10 @@ fun FavoritesScreen(
         AlertDialog(
             onDismissRequest = { confirmClear = false },
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-            title = { Text("Clear favorites?") },
+            title = { Text(stringResource(R.string.favorites_clear_title)) },
             text = {
                 Text(
-                    text = "All saved videos will be removed from this device.",
+                    text = stringResource(R.string.favorites_clear_message),
                     style = MaterialTheme.typography.bodySmall,
                 )
             },
@@ -108,10 +115,10 @@ fun FavoritesScreen(
                 TextButton(onClick = {
                     confirmClear = false
                     viewModel.clearAll()
-                }) { Text("Clear", color = MaterialTheme.colorScheme.primary) }
+                }) { Text(stringResource(R.string.action_clear), color = MaterialTheme.colorScheme.primary) }
             },
             dismissButton = {
-                TextButton(onClick = { confirmClear = false }) { Text("Cancel") }
+                TextButton(onClick = { confirmClear = false }) { Text(stringResource(R.string.action_cancel)) }
             },
         )
     }

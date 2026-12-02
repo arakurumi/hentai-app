@@ -1,5 +1,6 @@
 package com.kurumi.hentai.ui.settings
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -45,6 +47,7 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.kurumi.hentai.BuildConfig
+import com.kurumi.hentai.R
 import com.kurumi.hentai.core.preferences.LockType
 import com.kurumi.hentai.core.preferences.ThemeMode
 import com.kurumi.hentai.data.source.SourceInfo
@@ -67,7 +70,7 @@ fun SettingsScreen(
             .statusBarsPadding(),
     ) {
         Text(
-            text = "Settings",
+            text = stringResource(R.string.settings_title),
             style = MaterialTheme.typography.titleLarge,
             modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 6.dp),
         )
@@ -77,14 +80,14 @@ fun SettingsScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            item { SectionLabel("Appearance") }
+            item { SectionLabel(stringResource(R.string.settings_section_appearance)) }
             item {
                 SettingsCard {
                     ThemeSelector(mode = state.themeMode, onSelect = viewModel::setThemeMode)
                 }
             }
 
-            item { SectionLabel("Privacy") }
+            item { SectionLabel(stringResource(R.string.settings_section_privacy)) }
             item {
                 SettingsCard {
                     AnonymousRow(enabled = state.incognito, onToggle = viewModel::setIncognito)
@@ -113,7 +116,7 @@ fun SettingsScreen(
                 }
             }
 
-            item { SectionLabel("Sources") }
+            item { SectionLabel(stringResource(R.string.settings_section_sources)) }
             item {
                 SettingsCard {
                     state.sources.forEachIndexed { index, source ->
@@ -141,17 +144,17 @@ fun SettingsScreen(
                 }
             }
 
-            item { SectionLabel("About") }
+            item { SectionLabel(stringResource(R.string.settings_section_about)) }
             item {
                 SettingsCard {
                     Column(Modifier.padding(16.dp)) {
                         Text(
-                            text = "Hentai",
+                            text = stringResource(R.string.app_name),
                             style = MaterialTheme.typography.titleSmall.copy(letterSpacing = 0.8.sp),
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            text = "Version ${BuildConfig.VERSION_NAME}",
+                            text = stringResource(R.string.settings_version, BuildConfig.VERSION_NAME),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -214,12 +217,12 @@ private fun SettingsCard(content: @Composable ColumnScope.() -> Unit) {
 @Composable
 private fun ThemeSelector(mode: ThemeMode, onSelect: (ThemeMode) -> Unit) {
     Column(Modifier.padding(16.dp)) {
-        Text(text = "Theme", style = MaterialTheme.typography.titleSmall)
+        Text(text = stringResource(R.string.settings_theme), style = MaterialTheme.typography.titleSmall)
         Spacer(Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ThemeMode.entries.forEach { option ->
                 FilterPill(
-                    text = option.label,
+                    text = stringResource(option.labelRes),
                     selected = option == mode,
                     onClick = { onSelect(option) },
                 )
@@ -227,7 +230,7 @@ private fun ThemeSelector(mode: ThemeMode, onSelect: (ThemeMode) -> Unit) {
         }
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "System follows the device appearance setting.",
+            text = stringResource(R.string.settings_theme_hint),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -238,8 +241,8 @@ private fun ThemeSelector(mode: ThemeMode, onSelect: (ThemeMode) -> Unit) {
 private fun AnonymousRow(enabled: Boolean, onToggle: (Boolean) -> Unit) {
     SettingsToggleRow(
         icon = HentaiIcons.EyeOff,
-        title = "Anonymous mode",
-        description = "Won't save watch history and hides Favorites.",
+        title = stringResource(R.string.settings_anonymous_title),
+        description = stringResource(R.string.settings_anonymous_description),
         checked = enabled,
         onToggle = onToggle,
     )
@@ -253,11 +256,11 @@ private fun AppLockRow(
 ) {
     SettingsToggleRow(
         icon = HentaiIcons.Lock,
-        title = "App lock",
+        title = stringResource(R.string.settings_app_lock_title),
         description = when {
-            !enabled -> "Require a PIN or pattern when the app opens."
-            type == LockType.PATTERN -> "Pattern lock is on."
-            else -> "PIN lock is on."
+            !enabled -> stringResource(R.string.settings_app_lock_description_off)
+            type == LockType.PATTERN -> stringResource(R.string.settings_app_lock_description_pattern)
+            else -> stringResource(R.string.settings_app_lock_description_pin)
         },
         checked = enabled,
         onToggle = onToggle,
@@ -317,12 +320,12 @@ private fun ChangeLockRow(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "Change app lock",
+            text = stringResource(R.string.settings_change_app_lock),
             style = MaterialTheme.typography.titleSmall,
             modifier = Modifier.weight(1f),
         )
         Text(
-            text = "Change",
+            text = stringResource(R.string.settings_change),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.primary,
             textAlign = TextAlign.End,
@@ -367,19 +370,20 @@ private fun BaseUrlEditor(
             value = value,
             onValueChange = onValueChange,
             singleLine = true,
-            label = { Text("API base URL") },
-            placeholder = { Text("https://api.example.com/") },
+            label = { Text(stringResource(R.string.settings_base_url_label)) },
+            placeholder = { Text(stringResource(R.string.settings_base_url_placeholder)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
             modifier = Modifier.fillMaxWidth(),
         )
         Spacer(Modifier.height(10.dp))
-        Button(onClick = onSave, enabled = canSave) { Text("Save URL") }
+        Button(onClick = onSave, enabled = canSave) { Text(stringResource(R.string.settings_save_url)) }
     }
 }
 
-private val ThemeMode.label: String
+@get:StringRes
+private val ThemeMode.labelRes: Int
     get() = when (this) {
-        ThemeMode.SYSTEM -> "System"
-        ThemeMode.LIGHT -> "Light"
-        ThemeMode.DARK -> "Dark"
+        ThemeMode.SYSTEM -> R.string.settings_theme_system
+        ThemeMode.LIGHT -> R.string.settings_theme_light
+        ThemeMode.DARK -> R.string.settings_theme_dark
     }

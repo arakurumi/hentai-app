@@ -1,5 +1,6 @@
 package com.kurumi.hentai.ui.home
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -52,6 +53,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -166,12 +168,13 @@ fun HomeScreen(
             }
 
             state.videos.isEmpty() -> fullSpanItem(key = "empty") {
+                val category = state.category
                 EmptyPane(
-                    title = "Nothing here yet",
-                    message = if (state.category != null) {
-                        "No videos in ${state.category}. Try another genre or feed."
+                    title = stringResource(R.string.home_empty_title),
+                    message = if (category != null) {
+                        stringResource(R.string.home_empty_category, category)
                     } else {
-                        "No videos in this section yet."
+                        stringResource(R.string.home_empty_section)
                     },
                 )
             }
@@ -179,7 +182,7 @@ fun HomeScreen(
             else -> {
                 if (continueWatching.isNotEmpty()) {
                     fullSpanItem(key = "continue-header") {
-                        SectionHeader(title = "Continue watching")
+                        SectionHeader(title = stringResource(R.string.home_continue_watching))
                     }
                     fullSpanItem(key = "continue") {
                         ContinueWatchingRow(items = continueWatching, onVideoClick = onVideoClick)
@@ -216,7 +219,7 @@ private fun HomeHeader() {
         )
         Spacer(Modifier.width(10.dp))
         Text(
-            text = "Hentai",
+            text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.titleLarge.copy(letterSpacing = 0.2.sp),
             color = MaterialTheme.colorScheme.onBackground,
         )
@@ -245,7 +248,7 @@ private fun BrowseTabs(
         ) {
             Feed.entries.forEach { entry ->
                 BrowseTab(
-                    label = entry.title,
+                    label = stringResource(entry.labelRes()),
                     selected = category == null && feed == entry,
                     onClick = { onFeed(entry) },
                 )
@@ -346,7 +349,7 @@ private fun GenreTab(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = selectedGenre?.toTitleCaseWords() ?: "Genre",
+                    text = selectedGenre?.toTitleCaseWords() ?: stringResource(R.string.home_genre),
                     style = MaterialTheme.typography.titleSmall.copy(
                         fontSize = 15.sp,
                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
@@ -379,7 +382,7 @@ private fun GenreTab(
             modifier = Modifier.heightIn(max = 420.dp).widthIn(min = 210.dp),
         ) {
             DropdownMenuItem(
-                text = { Text("All genres") },
+                text = { Text(stringResource(R.string.home_all_genres)) },
                 trailingIcon = if (!selected) {
                     { Icon(HentaiIcons.Check, contentDescription = null) }
                 } else {
@@ -412,6 +415,13 @@ private fun GenreTab(
             }
         }
     }
+}
+
+@StringRes
+private fun Feed.labelRes(): Int = when (this) {
+    Feed.LATEST -> R.string.feed_latest
+    Feed.POPULAR -> R.string.feed_popular
+    Feed.TRENDING -> R.string.feed_trending
 }
 
 @Composable

@@ -17,11 +17,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.items
+import com.kurumi.hentai.R
 import com.kurumi.hentai.domain.model.Video
 
 /** Full-width item helper for headers inside a two-column grid. */
@@ -68,7 +70,7 @@ fun ErrorPane(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Text(
-            text = "Could not load videos",
+            text = stringResource(R.string.state_error_load_videos),
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.onBackground,
             textAlign = TextAlign.Center,
@@ -79,7 +81,7 @@ fun ErrorPane(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
         )
-        OutlinedButton(onClick = onRetry) { Text("Try again") }
+        OutlinedButton(onClick = onRetry) { Text(stringResource(R.string.action_try_again)) }
     }
 }
 
@@ -135,7 +137,7 @@ fun PagingFooter(
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = "Loading more",
+                    text = stringResource(R.string.state_loading_more),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -147,7 +149,7 @@ fun PagingFooter(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.width(6.dp))
-                TextButton(onClick = onRetry) { Text("Retry") }
+                TextButton(onClick = onRetry) { Text(stringResource(R.string.action_retry)) }
             }
             else -> Spacer(Modifier.height(1.dp))
         }

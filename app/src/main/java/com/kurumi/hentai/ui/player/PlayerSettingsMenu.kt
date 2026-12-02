@@ -20,7 +20,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.kurumi.hentai.R
 import com.kurumi.hentai.ui.icons.HentaiIcons
 
 private val SpeedOptions = listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f)
@@ -41,7 +43,7 @@ internal fun SettingsMenu(
     Box {
         CompactIconButton(
             icon = HentaiIcons.Settings,
-            contentDescription = "Playback settings",
+            contentDescription = stringResource(R.string.player_playback_settings),
             onClick = {
                 pane = SettingsPane.MAIN
                 expanded = true
@@ -58,29 +60,30 @@ internal fun SettingsMenu(
             when (pane) {
                 SettingsPane.MAIN -> {
                     SettingsMenuRow(
-                        label = "Quality",
+                        label = stringResource(R.string.player_quality),
                         value = when {
-                            state.streamQualityLabels.isNotEmpty() -> state.selectedStreamLabel ?: "Auto"
-                            state.isAutoQuality -> "Auto"
-                            else -> state.selectedQualityLabel ?: "Auto"
+                            state.streamQualityLabels.isNotEmpty() -> state.selectedStreamLabel
+                                ?: stringResource(R.string.player_auto)
+                            state.isAutoQuality -> stringResource(R.string.player_auto)
+                            else -> state.selectedQualityLabel ?: stringResource(R.string.player_auto)
                         },
                     ) { pane = SettingsPane.QUALITY }
                     SettingsMenuRow(
-                        label = "Speed",
+                        label = stringResource(R.string.player_speed),
                         value = formatSpeed(state.speed),
                     ) { pane = SettingsPane.SPEED }
                     if (state.subtitles.isNotEmpty()) {
                         SettingsMenuRow(
-                            label = "Subtitle",
-                            value = state.selectedSubtitleLabel ?: "Off",
+                            label = stringResource(R.string.player_subtitle),
+                            value = state.selectedSubtitleLabel ?: stringResource(R.string.player_off),
                         ) { pane = SettingsPane.SUBTITLES }
                     }
                 }
 
                 SettingsPane.QUALITY -> {
-                    SettingsHeaderRow("Quality") { pane = SettingsPane.MAIN }
+                    SettingsHeaderRow(stringResource(R.string.player_quality)) { pane = SettingsPane.MAIN }
                     if (state.streamQualityLabels.isNotEmpty()) {
-                        SettingsOptionRow("Auto", state.selectedStreamLabel == null) {
+                        SettingsOptionRow(stringResource(R.string.player_auto), state.selectedStreamLabel == null) {
                             expanded = false
                             onStream(null)
                         }
@@ -91,7 +94,7 @@ internal fun SettingsMenu(
                             }
                         }
                     } else {
-                        SettingsOptionRow("Auto", state.isAutoQuality) {
+                        SettingsOptionRow(stringResource(R.string.player_auto), state.isAutoQuality) {
                             expanded = false
                             onQuality(null)
                         }
@@ -108,7 +111,7 @@ internal fun SettingsMenu(
                 }
 
                 SettingsPane.SPEED -> {
-                    SettingsHeaderRow("Speed") { pane = SettingsPane.MAIN }
+                    SettingsHeaderRow(stringResource(R.string.player_speed)) { pane = SettingsPane.MAIN }
                     SpeedOptions.forEach { option ->
                         SettingsOptionRow(formatSpeed(option), option == state.speed) {
                             expanded = false
@@ -118,8 +121,8 @@ internal fun SettingsMenu(
                 }
 
                 SettingsPane.SUBTITLES -> {
-                    SettingsHeaderRow("Subtitle") { pane = SettingsPane.MAIN }
-                    SettingsOptionRow("Off", state.selectedSubtitleLabel == null) {
+                    SettingsHeaderRow(stringResource(R.string.player_subtitle)) { pane = SettingsPane.MAIN }
+                    SettingsOptionRow(stringResource(R.string.player_off), state.selectedSubtitleLabel == null) {
                         expanded = false
                         onSubtitle(null)
                     }
@@ -186,7 +189,7 @@ private fun SettingsHeaderRow(title: String, onBack: () -> Unit) {
     ) {
         Icon(
             imageVector = HentaiIcons.Back,
-            contentDescription = "Back",
+            contentDescription = stringResource(R.string.action_back),
             tint = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.size(15.dp),
         )
