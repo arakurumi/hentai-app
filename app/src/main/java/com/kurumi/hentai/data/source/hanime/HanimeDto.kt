@@ -6,13 +6,8 @@ import kotlinx.serialization.json.Json
 
 internal const val HANIME_BASE_URL = "https://hanime.tv"
 
-/** Watch page of one title; the embed player loads it. */
 internal const val HANIME_WATCH_PATH = "videos/hentai"
 
-/**
- * The catalogue dump the site's own search runs on. It is the only video endpoint the guest
- * host serves without a signed request.
- */
 internal const val HANIME_CATALOGUE_URL =
     "https://guest.freeanimehentai.net/api/v11/search_hvs"
 
@@ -27,7 +22,6 @@ internal data class HanimeCatalogueDto(
     val data: List<HanimeVideoDto> = emptyList(),
 )
 
-/** One row of the catalogue dump. Numeric dates are the ones used for ordering. */
 @Serializable
 internal data class HanimeVideoDto(
     val id: Long = 0L,

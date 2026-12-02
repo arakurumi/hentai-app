@@ -12,7 +12,6 @@ internal val HStreamJson: Json = Json {
     coerceInputValues = true
 }
 
-/** One series in the `/v1/hentai-list` payload, with its episodes. */
 @Serializable
 internal data class HStreamSeriesDto(
     val title: String = "",
@@ -27,7 +26,6 @@ internal data class HStreamEpisodeDto(
     val slug: String = "",
 )
 
-/** Response of `POST /player/api`. */
 @Serializable
 internal data class HStreamPlayerDto(
     val title: String = "",
@@ -39,7 +37,6 @@ internal data class HStreamPlayerDto(
     @SerialName("asia_stream_domains") val asiaStreamDomains: List<String> = emptyList(),
 )
 
-/** Metadata read from the episode page; the public API does not expose these fields. */
 internal data class HStreamDetail(
     val episodeId: String?,
     val csrfToken: String?,

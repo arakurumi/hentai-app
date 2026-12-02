@@ -71,7 +71,6 @@ class SettingsViewModel(
         viewModelScope.launch { preferences.setBaseUrl(baseUrl) }
     }
 
-    /** PBKDF2 runs off the main thread; only the salted hash is persisted. */
     fun setAppLock(type: LockType, secret: String) {
         viewModelScope.launch {
             val credential = withContext(Dispatchers.Default) {

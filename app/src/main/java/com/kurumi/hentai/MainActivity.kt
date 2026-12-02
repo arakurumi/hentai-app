@@ -40,7 +40,6 @@ class MainActivity : ComponentActivity() {
             val preferences = ServiceLocator.preferences
             val settings by preferences.settings.collectAsStateWithLifecycle(initialValue = null)
 
-            // Dark is the brand default while DataStore answers, so there is no light flash.
             val themeMode = settings?.themeMode ?: ThemeMode.DARK
             val darkTheme = themeMode.isDark()
 
@@ -62,7 +61,6 @@ class MainActivity : ComponentActivity() {
                 val scope = rememberCoroutineScope()
 
                 when (verified) {
-                    // Preferences have not answered yet: show the canvas, never content.
                     null -> Splash()
 
                     false -> AgeGateScreen(
@@ -74,8 +72,6 @@ class MainActivity : ComponentActivity() {
                         val locked by AppLockGuard.locked.collectAsStateWithLifecycle()
                         val appLock = settings?.appLock
                         when {
-                            // Wait for the stored credential before deciding, so content
-                            // never appears for a frame ahead of the gate.
                             appLock == null -> Splash()
                             appLock.isEnabled && locked -> AppLockGate(
                                 credential = appLock,

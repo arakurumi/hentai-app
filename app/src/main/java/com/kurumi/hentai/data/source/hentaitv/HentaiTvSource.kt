@@ -16,13 +16,6 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.IOException
 
-/**
- * Native catalogue backed by the hentai.tv web API.
- *
- * Uses the same JSON endpoints the site itself calls (`/api/browse`, `/api/search`) and the
- * schema.org payload of the watch page for single-video lookups. Playback stays with the
- * site's own nhplayer embed ([com.kurumi.hentai.domain.model.StreamingType.EMBED]).
- */
 class HentaiTvSource(
     private val client: OkHttpClient,
     private val siteBaseUrl: String = HENTAI_TV_BASE_URL,

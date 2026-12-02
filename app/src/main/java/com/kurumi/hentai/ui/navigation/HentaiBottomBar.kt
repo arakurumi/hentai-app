@@ -47,7 +47,6 @@ val topLevelDestinations = listOf(
     TopLevelDestination(Routes.SETTINGS, R.string.nav_settings, HentaiIcons.Settings),
 )
 
-/** Compact 58dp bar instead of the 80dp Material NavigationBar. */
 @Composable
 fun HentaiBottomBar(
     currentRoute: String?,

@@ -6,7 +6,6 @@ import com.kurumi.hentai.data.source.SourcePlugin
 import com.kurumi.hentai.data.source.VideoSource
 import okhttp3.OkHttpClient
 
-/** hanime.tv, catalogued from its public search dump and played in the site's own player. */
 class HanimePlugin(private val client: OkHttpClient) : SourcePlugin {
 
     override val id: String = SourceIds.HANIME

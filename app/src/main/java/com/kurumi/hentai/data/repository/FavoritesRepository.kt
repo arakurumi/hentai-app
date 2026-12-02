@@ -7,7 +7,6 @@ import com.kurumi.hentai.domain.model.Video
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-/** Favourites backed by Room. No account, no network. */
 class FavoritesRepository(private val dao: FavoriteDao) {
 
     val favorites: Flow<List<Video>> = dao.observeAll().map { rows -> rows.map(FavoriteEntity::toVideoStub) }
@@ -18,7 +17,6 @@ class FavoritesRepository(private val dao: FavoriteDao) {
 
     suspend fun isFavorite(videoId: String): Boolean = dao.isFavorite(videoId)
 
-    /** Returns true when the video is now a favourite. */
     suspend fun toggle(video: Video): Boolean {
         val exists = dao.isFavorite(video.id)
         if (exists) {
@@ -43,7 +41,6 @@ private fun Video.toEntity() = FavoriteEntity(
     savedAt = System.currentTimeMillis(),
 )
 
-/** Card-sized stand-in: the detail screen re-fetches the full entry. */
 private fun FavoriteEntity.toVideoStub() = Video(
     id = videoId,
     title = title,

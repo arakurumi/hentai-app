@@ -6,17 +6,12 @@ import java.util.Base64
 import javax.crypto.SecretKeyFactory
 import javax.crypto.spec.PBEKeySpec
 
-/** How the app lock is entered. [NONE] means no lock is configured. */
 enum class LockType {
     NONE,
     PIN,
     PATTERN,
 }
 
-/**
- * A stored app-lock secret. The secret itself is never saved: only a salted PBKDF2 hash.
- * Records written by an older version without a type are treated as disabled.
- */
 data class AppLockCredential(
     val type: LockType = LockType.NONE,
     val salt: String = "",
@@ -29,7 +24,6 @@ data class AppLockCredential(
     }
 }
 
-/** PBKDF2 hashing shared by the setup screen and the unlock gate. */
 object AppLockHasher {
 
     private const val ITERATIONS = 120_000
@@ -38,7 +32,6 @@ object AppLockHasher {
 
     private val random = SecureRandom()
 
-    /** Fresh random salt, base64 encoded for DataStore. */
     fun newSalt(): String = ByteArray(SALT_BYTES).also(random::nextBytes).let { salt ->
         Base64.getEncoder().encodeToString(salt)
     }
@@ -60,13 +53,11 @@ object AppLockHasher {
         }
     }
 
-    /** Builds a credential for a new PIN or pattern. */
     fun create(type: LockType, secret: String): AppLockCredential {
         val salt = newSalt()
         return AppLockCredential(type = type, salt = salt, hash = hash(secret, salt))
     }
 
-    /** Constant-time comparison, so a wrong attempt cannot be timed. */
     fun verify(secret: String, credential: AppLockCredential): Boolean {
         if (!credential.isEnabled || secret.isEmpty()) return false
         return runCatching {

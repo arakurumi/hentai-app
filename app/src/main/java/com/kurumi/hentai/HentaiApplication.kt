@@ -18,7 +18,6 @@ class HentaiApplication : Application(), SingletonImageLoader.Factory {
         ServiceLocator.init(this)
     }
 
-    /** One image pipeline: shared OkHttp pool, modest memory cache, 64 MB disk cache. */
     override fun newImageLoader(context: PlatformContext): ImageLoader = ImageLoader.Builder(context)
         .components {
             add(OkHttpNetworkFetcherFactory(callFactory = { ServiceLocator.okHttpClient }))

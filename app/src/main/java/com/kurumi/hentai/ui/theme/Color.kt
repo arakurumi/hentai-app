@@ -2,7 +2,6 @@ package com.kurumi.hentai.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Dark palette: plum-black canvas with a hot-pink accent and violet support.
 internal val Ink = Color(0xFF0F0A13)
 internal val Layer = Color(0xFF171020)
 internal val LayerElevated = Color(0xFF21152B)
@@ -22,7 +21,6 @@ internal val VioletMuted = Color(0xFF2A1B3D)
 internal val Peach = Color(0xFFFF9E6B)
 internal val PeachMuted = Color(0xFF3B2113)
 
-// Light palette: pink paper instead of pure white, same accent family.
 internal val Paper = Color(0xFFFFF7FB)
 internal val PaperLayer = Color(0xFFFFFFFF)
 internal val PaperElevated = Color(0xFFFDEDF4)

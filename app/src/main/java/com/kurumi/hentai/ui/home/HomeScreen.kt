@@ -98,7 +98,6 @@ fun HomeScreen(
         if (shouldLoadMore && state.hasMore && !state.isInitialLoading) viewModel.loadMore()
     }
 
-    // The active hero slide tints the whole page, not just the card.
     val initialAmbient = MaterialTheme.colorScheme.primary
     var ambientTarget by remember { mutableStateOf(initialAmbient) }
     val ambient by animateColorAsState(
@@ -107,8 +106,6 @@ fun HomeScreen(
         label = "homeAmbient",
     )
 
-    // Offline or a failed catalogue request leaves nothing to browse, so the tabs stay hidden
-    // and the error pane is the whole page.
     val loadFailed = state.error != null && state.videos.isEmpty()
 
     LazyVerticalGrid(
@@ -226,10 +223,6 @@ private fun HomeHeader() {
     }
 }
 
-/**
- * Netflix-style browse tabs. The genre entry opens a dropdown and takes over the
- * selection until a feed tab is tapped again.
- */
 @Composable
 private fun BrowseTabs(
     feed: Feed,

@@ -19,21 +19,15 @@ private val Context.hentaiDataStore: DataStore<Preferences> by preferencesDataSt
 
 private val AgeVerifiedKey = booleanPreferencesKey("age_verified")
 
-/**
- * DataStore reports an absent flag as `null`. Treating that as "still loading" once left
- * fresh installs on a blank screen, so absence means "not confirmed yet".
- */
 internal fun ageVerifiedFrom(preferences: Preferences): Boolean =
     preferences[AgeVerifiedKey] ?: false
 
-/** Appearance preference. */
 enum class ThemeMode {
     SYSTEM,
     LIGHT,
     DARK,
 }
 
-/** Which catalogue source to use, plus any user-supplied endpoint. */
 data class CatalogConfig(
     val sourceId: String,
     val baseUrl: String = "",
@@ -47,7 +41,6 @@ interface CatalogConfigProvider {
     suspend fun current(): CatalogConfig
 }
 
-/** Everything the user can change in Settings. */
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val incognito: Boolean = false,
@@ -55,7 +48,6 @@ data class AppSettings(
     val appLock: AppLockCredential = AppLockCredential.None,
 )
 
-/** Small DataStore wrapper: age gate, appearance, privacy and source selection. */
 class UserPreferences(private val context: Context) : CatalogConfigProvider {
 
     private object Keys {
@@ -67,11 +59,9 @@ class UserPreferences(private val context: Context) : CatalogConfigProvider {
         val LockSalt = stringPreferencesKey("app_lock_salt")
         val LockHash = stringPreferencesKey("app_lock_hash")
 
-        /** Written by the older three-mode build; read once so upgrades keep the choice. */
         val LegacyMode = stringPreferencesKey("source_mode")
     }
 
-    /** A corrupt preferences file falls back to defaults instead of blocking startup. */
     private val preferences: Flow<Preferences> = context.hentaiDataStore.data.catch { error ->
         if (error is IOException) emit(emptyPreferences()) else throw error
     }
@@ -108,7 +98,6 @@ class UserPreferences(private val context: Context) : CatalogConfigProvider {
         context.hentaiDataStore.edit { it[Keys.Incognito] = enabled }
     }
 
-    /** Persists only the salted hash; the PIN or pattern never reaches disk. */
     suspend fun setAppLock(credential: AppLockCredential) {
         context.hentaiDataStore.edit { prefs ->
             prefs[Keys.LockType] = credential.type.name
@@ -133,7 +122,6 @@ class UserPreferences(private val context: Context) : CatalogConfigProvider {
         context.hentaiDataStore.edit { it[Keys.BaseUrl] = baseUrl.trim() }
     }
 
-    /** Read on every history write; incognito never touches the database. */
     suspend fun isIncognito(): Boolean = settings.first().incognito
 
     override suspend fun current(): CatalogConfig = settings.first().catalog

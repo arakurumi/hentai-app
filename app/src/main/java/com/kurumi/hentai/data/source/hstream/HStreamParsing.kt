@@ -21,7 +21,6 @@ private val genreInputRegex = Regex(
 )
 private val pageTitleRegex = Regex("<title>(.*?)</title>", RegexOption.DOT_MATCHES_ALL)
 
-/** Episode slugs (only links ending in an episode number) from any listing page. */
 internal fun parseHStreamEpisodeSlugs(html: String): List<String> =
     detailHrefRegex.findAll(html)
         .map { it.groupValues[1].trim().trim('/') }
@@ -29,7 +28,6 @@ internal fun parseHStreamEpisodeSlugs(html: String): List<String> =
         .distinct()
         .toList()
 
-/** Genre chips from the search filter modal, in page order. */
 internal fun parseHStreamGenres(html: String): List<HStreamGenre> =
     genreInputRegex.findAll(html)
         .mapNotNull { match ->
@@ -40,7 +38,6 @@ internal fun parseHStreamGenres(html: String): List<HStreamGenre> =
         .distinctBy { it.slug }
         .toList()
 
-/** Reads schema.org metadata and the player form fields from an episode page. */
 internal fun parseHStreamDetail(html: String): HStreamDetail? {
     val video = ldJsonRegex.findAll(html)
         .mapNotNull { match ->

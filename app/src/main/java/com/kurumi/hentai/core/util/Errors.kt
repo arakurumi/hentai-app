@@ -6,7 +6,6 @@ import java.net.ConnectException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
-/** Maps technical failures to short, human readable messages for the UI. */
 fun Throwable.userMessage(): String = when (this) {
     is UnknownHostException, is ConnectException -> "No connection. Check your network and try again."
     is SocketTimeoutException -> "The connection timed out. Please try again."

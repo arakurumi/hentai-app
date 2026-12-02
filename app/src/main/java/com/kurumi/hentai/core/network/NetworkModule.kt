@@ -5,7 +5,6 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import java.util.concurrent.TimeUnit
 
-/** Builds the single HTTP client shared by APIs, images and streaming. */
 object NetworkModule {
 
     fun okHttpClient(): OkHttpClient = OkHttpClient.Builder()

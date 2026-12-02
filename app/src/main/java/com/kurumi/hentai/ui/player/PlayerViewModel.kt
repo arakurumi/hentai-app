@@ -35,7 +35,6 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import java.util.Locale
 
-/** One selectable video rendition exposed by the current stream. */
 data class QualityOption(
     val label: String,
     val group: TrackGroup,
@@ -61,7 +60,6 @@ data class PlayerUiState(
     val isAutoQuality: Boolean = true,
     val qualities: List<QualityOption> = emptyList(),
     val selectedQualityLabel: String? = null,
-    /** Source-provided renditions, each with its own stream URL. */
     val streamQualityLabels: List<String> = emptyList(),
     val selectedStreamLabel: String? = null,
     val subtitles: List<SubtitleOption> = emptyList(),
@@ -69,13 +67,6 @@ data class PlayerUiState(
     val error: String? = null,
 )
 
-/**
- * Owns the ExoPlayer instance for a single video.
- *
- * Kept in a ViewModel so a configuration change (which the player Activity
- * handles without recreation anyway) never tears down the decoder pipeline.
- * Everything is released in [onCleared].
- */
 @OptIn(UnstableApi::class)
 class PlayerViewModel(
     application: Application,
@@ -108,7 +99,7 @@ class PlayerViewModel(
                 .setUsage(C.USAGE_MEDIA)
                 .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
                 .build(),
-            /* handleAudioFocus = */ true,
+            true,
         )
         .setHandleAudioBecomingNoisy(true)
         .setSeekBackIncrementMs(SEEK_INCREMENT_MS)
@@ -144,7 +135,6 @@ class PlayerViewModel(
 
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             _state.update { it.copy(isPlaying = isPlaying) }
-            // Poll only while frames are actually moving; a paused player has nothing to track.
             if (isPlaying) startTicker() else stopTicker()
         }
 
@@ -178,7 +168,6 @@ class PlayerViewModel(
             )
 
             player.setMediaItem(buildMediaItem(), startAt)
-            // The detail screen's Play button opens this screen, so playback starts right away.
             player.playWhenReady = true
             player.prepare()
         }
@@ -196,7 +185,6 @@ class PlayerViewModel(
             StreamingType.HLS -> builder.setMimeType(MimeTypes.APPLICATION_M3U8)
             StreamingType.DASH -> builder.setMimeType(MimeTypes.APPLICATION_MPD)
             StreamingType.PROGRESSIVE -> Unit
-            // Embeds are rendered by EmbedPlayerController, never by ExoPlayer.
             StreamingType.EMBED -> Unit
         }
         return builder.build()
@@ -252,7 +240,6 @@ class PlayerViewModel(
         _state.update { it.copy(speed = safe) }
     }
 
-    /** Switches between source-provided stream URLs, keeping the playback position. */
     fun selectStream(label: String?) {
         if (label == _state.value.selectedStreamLabel) return
         val variant = if (label == null) {
@@ -275,7 +262,6 @@ class PlayerViewModel(
         }
     }
 
-    /** `null` restores adaptive bitrate selection. */
     fun selectQuality(option: QualityOption?) {
         val builder = player.trackSelectionParameters.buildUpon()
             .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, false)
@@ -288,7 +274,6 @@ class PlayerViewModel(
         _state.update { it.copy(isAutoQuality = option == null, selectedQualityLabel = option?.label) }
     }
 
-    /** `null` turns subtitles off. */
     fun selectSubtitle(option: SubtitleOption?) {
         val builder = player.trackSelectionParameters.buildUpon()
             .clearOverridesOfType(C.TRACK_TYPE_TEXT)
@@ -309,7 +294,6 @@ class PlayerViewModel(
         player.prepare()
     }
 
-    /** Called when the host Activity stops: pause and flush progress. */
     fun onHostStop() {
         player.pause()
         saveNow()

@@ -26,7 +26,6 @@ import androidx.compose.foundation.lazy.grid.items
 import com.kurumi.hentai.R
 import com.kurumi.hentai.domain.model.Video
 
-/** Full-width item helper for headers inside a two-column grid. */
 fun LazyGridScope.fullSpanItem(
     key: Any? = null,
     content: @Composable () -> Unit,
@@ -116,7 +115,6 @@ fun EmptyPane(
     }
 }
 
-/** Footer for incremental loading inside a grid. */
 @Composable
 fun PagingFooter(
     loading: Boolean,

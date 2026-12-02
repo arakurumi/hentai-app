@@ -19,7 +19,6 @@ import com.kurumi.hentai.ui.lock.AppLockGuard
 import com.kurumi.hentai.ui.theme.HentaiTheme
 import kotlinx.coroutines.launch
 
-/** Dedicated full-screen playback surface. */
 class PlayerActivity : ComponentActivity() {
 
     private val args: PlayerArgs by lazy { PlayerArgs.readFrom(intent) }
@@ -32,19 +31,16 @@ class PlayerActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
-        // Video opens straight into locked landscape; the in-player button can release it.
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
 
         val isEmbed = args.streamingType == StreamingType.EMBED
         if (isEmbed) {
-            // Embeds cannot report playback position; record the visit so it shows in history.
             ServiceLocator.appScope.launch {
                 ServiceLocator.historyRepository.markWatched(args.toVideo())
             }
             showEmbedPlayer()
         } else {
             setContent {
-                // Video is always shown on a dark canvas, whatever the app theme is.
                 HentaiTheme(themeMode = ThemeMode.DARK) {
                     PlayerScreen(viewModel = viewModel, onBack = { finish() })
                 }
@@ -52,10 +48,6 @@ class PlayerActivity : ComponentActivity() {
         }
     }
 
-    /**
-     * Embed playback deliberately bypasses Compose: the WebView is a direct child of the
-     * Activity, which avoids SurfaceView compositing cases where audio plays but video is black.
-     */
     private fun showEmbedPlayer() {
         val controller = EmbedPlayerController(this, args.streamingUrl) { finish() }
         embedController = controller
@@ -94,11 +86,9 @@ class PlayerActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        // Pause and flush progress for the native player; embeds keep their own state.
         if (args.streamingType != StreamingType.EMBED) viewModel.onHostStop()
 
         AppLockGuard.activityStopped()
-        // The gate lives in MainActivity: close the player when the app was locked behind it.
         if (!isChangingConfigurations && AppLockGuard.locked.value) finish()
     }
 

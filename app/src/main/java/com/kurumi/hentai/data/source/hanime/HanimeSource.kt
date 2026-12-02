@@ -15,13 +15,6 @@ import okhttp3.Request
 import java.io.IOException
 import java.util.Locale
 
-/**
- * Catalogue backed by the public dump hanime.tv's own search runs on.
- *
- * That dump already holds every title with its tags, views, likes and dates, so feeds, search
- * and the genre chips are all served from one cached download. Playback stays with the site: its
- * stream endpoint needs a signed handshake, so the watch page is opened in the embed player.
- */
 class HanimeSource(
     private val client: OkHttpClient,
     private val catalogueUrl: String = HANIME_CATALOGUE_URL,
@@ -45,8 +38,6 @@ class HanimeSource(
             Feed.POPULAR -> rows.sortedByDescending { it.views }
             Feed.TRENDING -> rows.sortedByDescending { it.likes }
         }
-        // Convert only the requested slice: stripping the HTML descriptions of the whole
-        // catalogue for a single page is the most expensive work this source can do.
         sorted.slicePage(safePage, pageSize).mapItems { it.toDomain() }
     }
 
@@ -119,8 +110,6 @@ class HanimeSource(
             val body = response.body.string().ifBlank { throw IOException("Empty catalogue response") }
             val decoded = HanimeJson.decodeFromString<HanimeCatalogueDto>(body).data
             val visible = decoded.filter { it.isVisible() }
-            // Cache the filtered list as long as the response itself had rows, so repeated
-            // pages never re-normalise tags for rows that are already known to be hidden.
             if (decoded.isNotEmpty()) {
                 synchronized(lock) {
                     catalogueCache = CachedCatalogue(visible, System.currentTimeMillis())

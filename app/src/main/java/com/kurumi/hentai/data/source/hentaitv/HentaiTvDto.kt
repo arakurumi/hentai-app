@@ -2,7 +2,6 @@ package com.kurumi.hentai.data.source.hentaitv
 
 import kotlinx.serialization.Serializable
 
-/** Subset of the hentai.tv catalogue payload the app actually uses. */
 @Serializable
 data class HentaiTvVideoDto(
     val id: String = "",

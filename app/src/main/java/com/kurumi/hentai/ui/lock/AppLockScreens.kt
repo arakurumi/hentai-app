@@ -41,7 +41,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Full-screen gate shown instead of the app while the lock is armed. */
 @Composable
 fun AppLockGate(credential: AppLockCredential, onUnlocked: () -> Unit) {
     val scope = rememberCoroutineScope()
@@ -90,12 +89,6 @@ fun AppLockGate(credential: AppLockCredential, onUnlocked: () -> Unit) {
     }
 }
 
-/**
- * Setup, change and disable flow, shown as a full-screen dialog from Settings.
- *
- * When a lock already exists the user must verify it first, so someone holding an unlocked
- * phone cannot silently replace the code.
- */
 @Composable
 fun AppLockSetupScreen(
     existing: AppLockCredential,
@@ -279,7 +272,6 @@ private fun LockSurface(
             .statusBarsPadding()
             .navigationBarsPadding(),
     ) {
-        // Same 48dp button + 4dp inset as the other screen headers.
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,

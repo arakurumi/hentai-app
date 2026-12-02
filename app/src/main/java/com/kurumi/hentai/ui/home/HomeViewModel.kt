@@ -50,10 +50,8 @@ class HomeViewModel(
 
     private val _heroVideos = MutableStateFlow<List<Video>>(emptyList())
 
-    /** Latest titles for the carousel. Tabs never clear it; the latest page seeds it on launch. */
     val heroVideos: StateFlow<List<Video>> = _heroVideos.asStateFlow()
 
-    /** Unfinished videos from local history. */
     val continueWatching: StateFlow<List<HistoryItem>> = history.history
         .map { rows -> rows.filter { it.positionMs > 0L && it.progressFraction < 0.95f }.take(12) }
         .stateIn(
@@ -84,7 +82,6 @@ class HomeViewModel(
     fun selectFeed(feed: Feed) {
         val current = _state.value
         if (feed == current.feed && current.category == null) return
-        // Feed tabs clear a genre filter; the genre tab takes over otherwise.
         _state.update { it.copy(feed = feed, category = null) }
         loadFeed(reset = true)
     }
@@ -157,8 +154,6 @@ class HomeViewModel(
                             isInitialLoading = false,
                         )
                     }
-                    // The unfiltered latest page also feeds the hero, so launch makes one
-                    // catalogue request instead of two identical ones.
                     if (snapshot.feed == Feed.LATEST && snapshot.category == null) {
                         val latest = page.items.take(HERO_LIMIT)
                         if (latest != _heroVideos.value) _heroVideos.value = latest

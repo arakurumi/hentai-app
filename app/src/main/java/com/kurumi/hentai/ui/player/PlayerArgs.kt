@@ -5,7 +5,6 @@ import com.kurumi.hentai.domain.model.StreamingType
 import com.kurumi.hentai.domain.model.Video
 import com.kurumi.hentai.domain.model.VideoVariant
 
-/** Everything the player needs, passed through the Intent (no re-fetch on open). */
 data class PlayerArgs(
     val videoId: String,
     val title: String,

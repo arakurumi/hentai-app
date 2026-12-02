@@ -32,13 +32,6 @@ import androidx.activity.ComponentActivity
 import com.kurumi.hentai.R
 import java.util.Locale
 
-/**
- * Embed playback built with plain Android views.
- *
- * The WebView is a direct child of the Activity content view (no Compose/AndroidView layer in
- * between), which avoids SurfaceView-compositing cases where Chrome plays but an embedded
- * WebView shows audio with a black picture.
- */
 @SuppressLint("SetJavaScriptEnabled")
 class EmbedPlayerController(
     private val activity: ComponentActivity,
@@ -58,7 +51,6 @@ class EmbedPlayerController(
         Uri.parse(url).host?.lowercase(Locale.ROOT)?.let(::add)
     }
 
-    /** Source-specific cleanup script; bare players get the nhplayer one. */
     private val playerScript: String =
         if (Uri.parse(url).host?.lowercase(Locale.ROOT)?.endsWith("hanime.tv") == true) {
             HANIME_PLAYER_JS
@@ -130,7 +122,6 @@ class EmbedPlayerController(
             displayZoomControls = false
             javaScriptCanOpenWindowsAutomatically = false
 
-            // nhplayer's video endpoint rejects WebView-marked agents with HTTP 403.
             val defaultAgent = userAgentString
             userAgentString = defaultAgent
                 .replace("; wv", "")
@@ -180,7 +171,6 @@ class EmbedPlayerController(
 
         webView.webChromeClient = object : WebChromeClient() {
             override fun onConsoleMessage(message: ConsoleMessage): Boolean {
-                // The injected script reports only state changes, so this never resets timers.
                 when {
                     message.message().startsWith("KURUMI_PLAYING") -> {
                         isPlaying = message.message().trim().endsWith("1")
@@ -277,7 +267,6 @@ class EmbedPlayerController(
         scheduleHide()
     }
 
-    /** Hide the overlay a few seconds after playback starts, like a normal video player. */
     private fun scheduleHide() {
         handler.removeCallbacks(hideControls)
         if (isPlaying && fullscreenView == null) {
@@ -366,7 +355,6 @@ private fun isAllowedPlayerUrl(raw: String?, allowedHosts: Set<String>): Boolean
     return allowedHosts.any { allowed -> host == allowed || host.endsWith(".$allowed") }
 }
 
-/** Player and CDN hosts an embed may navigate to; the embed's own host is added per session. */
 private val KnownPlayerHosts = setOf(
     "nhplayer.com",
     "1hanime.com",
@@ -392,8 +380,6 @@ private const val CLEAN_PLAYER_JS = """
       setTimeout(function() { play.click(); }, 350);
     }
 
-    // Trigger JW Player's own control; never call video.play() directly (that starts
-    // audio while leaving the player poster/skin covering the picture).
     var tries = 0;
     var started = false;
     var timer = setInterval(function() {
@@ -428,7 +414,6 @@ private const val CLEAN_PLAYER_JS = """
       if (started || ++tries > 40) clearInterval(timer);
     }, 500);
 
-    // Report playback state and player taps so the native overlay can auto-hide.
     setInterval(function() {
       try {
         var frame = document.querySelector('.frame iframe');
@@ -457,10 +442,6 @@ private const val CLEAN_PLAYER_JS = """
 })();
 """
 
-/**
- * hanime.tv serves a whole page rather than a bare player: the watch page is pinned full screen
- * and the site chrome, banner ads and pre-roll overlay removed, then its poster button pressed.
- */
 private const val HANIME_PLAYER_JS = """
 (function() {
   try {
@@ -480,7 +461,6 @@ private const val HANIME_PLAYER_JS = """
     (document.head || document.documentElement).appendChild(style);
     window.scrollTo(0, 0);
 
-    // The poster button appears once the page hydrates; press it like a viewer would.
     var tries = 0;
     var poster = setInterval(function() {
       var button = document.querySelector('[aria-label="Play video"]');
@@ -493,7 +473,6 @@ private const val HANIME_PLAYER_JS = """
         button.dataset.appAuto = '1';
         button.click();
       }
-      // Kick the media element in case the site waits for a second press.
       var kicks = 0;
       var kick = setInterval(function() {
         var video = document.querySelector('video');

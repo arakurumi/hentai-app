@@ -13,12 +13,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
-/**
- * Single entry point for catalogue access.
- *
- * Resolves the persisted source id through [SourceRegistry], caches the built source per
- * configuration, and wraps failures in [Result] so ViewModels never see network types.
- */
 class VideoRepository(
     private val configProvider: CatalogConfigProvider,
     private val sources: SourceRegistry,

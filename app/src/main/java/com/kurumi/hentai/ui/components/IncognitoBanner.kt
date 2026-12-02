@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.kurumi.hentai.ui.icons.HentaiIcons
 
-/** Notice shown by the library tabs while anonymous mode is on. */
 @Composable
 fun IncognitoBanner(message: String, modifier: Modifier = Modifier) {
     Surface(

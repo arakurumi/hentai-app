@@ -7,12 +7,6 @@ import com.kurumi.hentai.domain.model.Video
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-/**
- * Progress storage for the resume feature.
- *
- * When incognito mode is on, every write is skipped at this single choke point, so no
- * caller (native player, embed host, future screens) can leak a viewing into history.
- */
 class HistoryRepository(
     private val dao: HistoryDao,
     private val isIncognito: suspend () -> Boolean = { false },
@@ -38,7 +32,6 @@ class HistoryRepository(
         )
     }
 
-    /** Records a visit for players that cannot report a position (embedded players). */
     suspend fun markWatched(video: Video) {
         if (isIncognito()) return
         dao.upsert(

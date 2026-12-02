@@ -1,6 +1,5 @@
 package com.kurumi.hentai.domain.model
 
-/** One page of a feed. */
 data class Page<T>(
     val items: List<T>,
     val page: Int,

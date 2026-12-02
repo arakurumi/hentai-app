@@ -1,6 +1,5 @@
 package com.kurumi.hentai.ui.player
 
-/** Pure helpers for turning Media3 track formats into stable UI labels. */
 data class TrackInfo(
     val label: String,
     val height: Int,
@@ -20,10 +19,6 @@ fun qualityLabelFor(height: Int, bitrate: Int): String = when {
     else -> "Auto"
 }
 
-/**
- * Removes duplicate labels, keeping the highest bitrate rendition of each,
- * then orders from the best quality downwards.
- */
 fun collapseTracks(tracks: List<TrackInfo>): List<TrackInfo> =
     tracks.groupBy { it.label }
         .map { (_, group) -> group.maxByOrNull { it.bitrate }!! }

@@ -7,10 +7,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Regression guard for the black-screen startup bug: a fresh install has no `age_verified`
- * key, and that must map to `false` (show the gate), never to a permanent "loading" state.
- */
 class AgeGateMappingTest {
 
     private val ageKey = booleanPreferencesKey("age_verified")

@@ -1,21 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand -->
     <string name="app_name" translatable="false">Hentai</string>
 
-    <!-- Bottom navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_search">Search</string>
     <string name="nav_favorites">Favorites</string>
     <string name="nav_history">History</string>
     <string name="nav_settings">Settings</string>
 
-    <!-- Home feeds -->
     <string name="feed_latest">Latest</string>
     <string name="feed_popular">Popular</string>
     <string name="feed_trending">Trending</string>
 
-    <!-- Common actions -->
     <string name="action_back">Back</string>
     <string name="action_retry">Retry</string>
     <string name="action_try_again">Try again</string>
@@ -24,12 +20,10 @@
     <string name="action_play">Play</string>
     <string name="action_remove">Remove</string>
 
-    <!-- Generic states -->
     <string name="state_error_load_videos">Could not load videos</string>
     <string name="state_loading_more">Loading more</string>
     <string name="state_anonymous_mode_title">Anonymous mode is on</string>
 
-    <!-- Home -->
     <string name="home_empty_title">Nothing here yet</string>
     <string name="home_empty_category">No videos in %1$s. Try another genre or feed.</string>
     <string name="home_empty_section">No videos in this section yet.</string>
@@ -38,20 +32,17 @@
     <string name="home_all_genres">All genres</string>
     <string name="home_watch_now">Watch now</string>
 
-    <!-- Video metadata -->
     <plurals name="video_views">
         <item quantity="one">%1$s view</item>
         <item quantity="other">%1$s views</item>
     </plurals>
 
-    <!-- Detail -->
     <string name="detail_resume_from">Resume from %1$s</string>
     <string name="detail_published">Published %1$s</string>
     <string name="detail_more_like_this">More like this</string>
     <string name="detail_add_to_favorites">Add to favorites</string>
     <string name="detail_remove_from_favorites">Remove from favorites</string>
 
-    <!-- Favorites -->
     <string name="favorites_title">Favorites</string>
     <plurals name="favorites_saved">
         <item quantity="one">%1$d saved</item>
@@ -64,7 +55,6 @@
     <string name="favorites_clear_title">Clear favorites?</string>
     <string name="favorites_clear_message">All saved videos will be removed from this device.</string>
 
-    <!-- History -->
     <string name="history_title">History</string>
     <plurals name="history_watched">
         <item quantity="one">%1$d watched</item>
@@ -77,7 +67,6 @@
     <string name="history_clear_title">Clear watch history?</string>
     <string name="history_clear_message">Saved playback positions will be removed from this device.</string>
 
-    <!-- Search -->
     <string name="search_title">Search</string>
     <string name="search_placeholder">Search videos</string>
     <string name="search_clear">Clear search</string>
@@ -86,7 +75,6 @@
     <string name="search_no_results_title">No results</string>
     <string name="search_no_results">Nothing matched \"%1$s\". Try a different title.</string>
 
-    <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_section_appearance">Appearance</string>
     <string name="settings_section_privacy">Privacy</string>
@@ -110,7 +98,6 @@
     <string name="settings_save_url">Save URL</string>
     <string name="settings_version">Version %1$s</string>
 
-    <!-- Age gate -->
     <string name="age_gate_badge" translatable="false">18+</string>
     <string name="age_gate_title">Adults only</string>
     <string name="age_gate_body">Hentai streams adult video content. You must be at least 18 years old — or the age of majority where you live, whichever is higher — to continue.</string>
@@ -119,7 +106,6 @@
     <string name="age_gate_exit">Exit</string>
     <string name="age_gate_footer">No account is required. Favorites and history stay on this device.</string>
 
-    <!-- App lock -->
     <string name="lock_gate_title">Hentai is locked</string>
     <string name="lock_gate_subtitle_pattern">Draw your pattern to continue</string>
     <string name="lock_gate_subtitle_pin">Enter your PIN to continue</string>
@@ -142,7 +128,6 @@
     <string name="lock_continue">Continue</string>
     <string name="lock_footer">Locking happens when the app goes to the background.</string>
 
-    <!-- Player -->
     <string name="player_lock_screen">Lock screen</string>
     <string name="player_unlock">Unlock player</string>
     <string name="player_rewind_10">Rewind 10 seconds</string>

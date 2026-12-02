@@ -49,13 +49,6 @@ import com.kurumi.hentai.domain.model.Video
 import com.kurumi.hentai.ui.icons.HentaiIcons
 import kotlinx.coroutines.delay
 
-/**
- * Featured carousel for the top of the catalogue.
- *
- * Fed by the latest titles independently of the list below, so switching tabs never
- * removes the hero. The ambient colour of the active slide is reported to the host,
- * which paints it across the whole page.
- */
 @Composable
 fun HomeHero(
     videos: List<Video>,
@@ -80,7 +73,6 @@ fun HomeHero(
     val lifecycleOwner = LocalLifecycleOwner.current
     if (videos.size > 1) {
         LaunchedEffect(pagerState, videos.size, lifecycleOwner) {
-            // Pause the auto-advance off-screen: background frames cost battery for no viewer.
             lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 while (true) {
                     delay(6_500)
@@ -156,7 +148,6 @@ private fun HeroCard(video: Video, onClick: () -> Unit) {
             modifier = Modifier.matchParentSize(),
         )
 
-        // Bottom scrim only: the colour wash lives on the page background.
         Box(
             modifier = Modifier
                 .matchParentSize()

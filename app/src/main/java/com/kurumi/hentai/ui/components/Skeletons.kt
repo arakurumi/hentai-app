@@ -34,7 +34,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.dp
 
-/** Shared moving highlight for every skeleton placeholder. */
 @Composable
 fun rememberShimmerBrush(): Brush {
     val transition = rememberInfiniteTransition(label = "skeletonShimmer")
@@ -72,7 +71,6 @@ fun SkeletonBox(
     )
 }
 
-/** Mirrors [VideoCard]: 16:9 thumbnail with two corner chips, two title lines, one meta line. */
 @Composable
 fun VideoCardSkeleton(modifier: Modifier = Modifier) {
     val brush = rememberShimmerBrush()
@@ -103,7 +101,6 @@ fun VideoCardSkeleton(modifier: Modifier = Modifier) {
     }
 }
 
-/** Mirrors the hero card: 16:9 rounded surface and the pager dots underneath. */
 @Composable
 fun HomeHeroSkeleton(modifier: Modifier = Modifier) {
     val brush = rememberShimmerBrush()
@@ -134,7 +131,6 @@ fun HomeHeroSkeleton(modifier: Modifier = Modifier) {
     }
 }
 
-/** Mirrors the detail screen: 16:9 backdrop, title, meta, play button, copy and date. */
 @Composable
 fun DetailSkeleton(modifier: Modifier = Modifier) {
     val brush = rememberShimmerBrush()
@@ -169,7 +165,6 @@ fun DetailSkeleton(modifier: Modifier = Modifier) {
     }
 }
 
-/** Six card placeholders that drop into a two-column grid. */
 fun LazyGridScope.videoSkeletons(count: Int = 6) {
     repeat(count) { index ->
         item(key = "skeleton-$index") {

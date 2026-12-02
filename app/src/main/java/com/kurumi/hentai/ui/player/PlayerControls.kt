@@ -125,7 +125,6 @@ internal fun CenterControls(
     }
 }
 
-/** Circular-arrow seek control with the step size printed in its centre. */
 @Composable
 private fun SeekStepButton(
     icon: ImageVector,
@@ -155,7 +154,6 @@ private fun SeekStepButton(
     }
 }
 
-/** Borderless play/pause: a heavy white glyph directly on the video. */
 @Composable
 private fun PlayPauseButton(
     isPlaying: Boolean,
@@ -188,7 +186,6 @@ private fun PlayPauseButton(
     }
 }
 
-/** Fading size hint shown on the side a double-tap seek moved towards. */
 @Composable
 internal fun SeekHintOverlay(
     side: Int,

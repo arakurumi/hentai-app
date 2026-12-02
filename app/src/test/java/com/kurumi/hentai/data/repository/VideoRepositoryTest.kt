@@ -180,7 +180,6 @@ class VideoRepositoryTest {
     }
 }
 
-/** A base-URL-fed plugin id, used only to exercise the generic plugin path. */
 private const val REMOTE_ID = "remote-api"
 
 private fun sampleVideo(id: String) = Video(

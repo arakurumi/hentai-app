@@ -47,12 +47,6 @@ import com.kurumi.hentai.ui.icons.HentaiIcons
 import com.kurumi.hentai.core.util.formatDuration
 import com.kurumi.hentai.core.util.formatViewCount
 
-/**
- * Compact 16:9 video card used by every grid in the app.
- *
- * The thumbnail is decoded at the exact view size by Coil, so a 180dp card
- * never allocates a full-resolution bitmap.
- */
 @Composable
 fun VideoCard(
     video: Video,
@@ -105,7 +99,6 @@ fun VideoCard(
             )
 
             if (onRemove != null) {
-                // Quarter-circle corner badge, flush with the thumbnail's top-right.
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
@@ -196,7 +189,6 @@ fun OverlayTag(text: String, modifier: Modifier = Modifier) {
         Text(
             text = text,
             style = MaterialTheme.typography.labelSmall,
-            // Always white: this tag sits on a black scrim over thumbnails.
             color = Color.White,
         )
     }

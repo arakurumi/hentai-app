@@ -70,7 +70,6 @@ private val HentaiLightScheme = lightColorScheme(
     scrim = InkText,
 )
 
-/** True when the selected mode resolves to the dark scheme. */
 @Composable
 fun ThemeMode.isDark(): Boolean = when (this) {
     ThemeMode.SYSTEM -> isSystemInDarkTheme()
@@ -78,10 +77,6 @@ fun ThemeMode.isDark(): Boolean = when (this) {
     ThemeMode.DARK -> true
 }
 
-/**
- * App theme. Video thumbnails carry most of the colour, so both schemes stay quiet; the
- * player forces dark regardless of the user's choice.
- */
 @Composable
 fun HentaiTheme(
     themeMode: ThemeMode = ThemeMode.DARK,

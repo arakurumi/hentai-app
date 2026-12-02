@@ -124,7 +124,6 @@ private fun DetailContent(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),
                 )
-                // Slim scrim so the flat controls stay readable over bright stills.
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
@@ -164,7 +163,6 @@ private fun DetailContent(
                     )
                 }
 
-                // Resolution and duration live on the thumbnail, matching the home cards.
                 Row(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
@@ -292,7 +290,6 @@ private fun TopBackButton(onBack: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-/** Flat 38dp control, matching the player's overlay buttons. */
 @Composable
 private fun OverlayIconButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector,

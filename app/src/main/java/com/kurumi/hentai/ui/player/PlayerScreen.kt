@@ -93,7 +93,6 @@ fun PlayerScreen(viewModel: PlayerViewModel, onBack: () -> Unit) {
         onDispose { controller?.show(WindowInsetsCompat.Type.systemBars()) }
     }
 
-    // Screen stays awake only while actually playing.
     DisposableEffect(state.isPlaying) {
         view.keepScreenOn = state.isPlaying
         onDispose { view.keepScreenOn = false }
@@ -124,8 +123,6 @@ fun PlayerScreen(viewModel: PlayerViewModel, onBack: () -> Unit) {
         }
     }
 
-    // Keep this Box transparent: an opaque Compose layer over PlayerView's SurfaceView can
-    // turn video black on some devices. The window theme supplies the black backdrop.
     Box(Modifier.fillMaxSize()) {
         AndroidView(
             factory = { ctx ->
@@ -141,7 +138,6 @@ fun PlayerScreen(viewModel: PlayerViewModel, onBack: () -> Unit) {
             modifier = Modifier.fillMaxSize(),
         )
 
-        // Tap toggles the controls; a double tap on either side seeks, like a video player.
         Box(
             Modifier
                 .fillMaxSize()
@@ -328,10 +324,6 @@ fun PlayerScreen(viewModel: PlayerViewModel, onBack: () -> Unit) {
     }
 }
 
-/**
- * Wraps the bottom controls so the 4 Hz position flows are read here, not at the screen
- * root: playback progress then recomposes only the timeline, never the full-screen overlay.
- */
 @Composable
 private fun PlayerTimeline(
     viewModel: PlayerViewModel,
@@ -366,7 +358,6 @@ private fun PlayerTimeline(
 private const val SEEK_STEP_MS = 10_000L
 private const val SEEK_HINT_MS = 650L
 
-/** Fraction of the player width on each side that counts as a seek gesture. */
 private const val SEEK_SIDE_FRACTION = 0.35f
 
 private fun Context.findActivity(): Activity? {

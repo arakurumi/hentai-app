@@ -24,15 +24,6 @@ import okhttp3.Request
 import java.io.IOException
 import java.util.Locale
 
-/**
- * Catalogue backed by hstream.moe's own JSON API.
- *
- * Everything structural comes from the API: `/v1/hentai-list` for series and episodes and
- * `POST /player/api` for the stream itself. Because that endpoint returns the storage path of
- * the episode, playback uses the progressive MP4 directly with ExoPlayer instead of embedding
- * the site's web player. Only metadata the API omits (description, genres, views, episode id)
- * is read from the episode page, and the page's genre chips supply the browse filters.
- */
 private fun deviceSupportsAv1(): Boolean = runCatching {
     MediaCodecList(MediaCodecList.REGULAR_CODECS).codecInfos.any { info ->
         !info.isEncoder && info.supportedTypes.any { type ->
@@ -201,7 +192,6 @@ class HStreamSource(
         val ref = catalogue().episodesBySlug[slug]
         if (ref != null) return videoOf(ref)
 
-        // Newer than the cached catalogue: derive the parts from the slug itself.
         val episode = slug.substringAfterLast('-').toIntOrNull() ?: return null
         val seriesSlug = slug.removeSuffix("-$episode").trim('-').ifBlank { return null }
         val title = seriesSlug.split('-', '_')
@@ -301,7 +291,6 @@ class HStreamSource(
 
         val episodeId = detail.episodeId
         if (episodeId.isNullOrBlank()) {
-            // A series URL: play its first episode.
             if (depth == 0) {
                 val first = parseHStreamEpisodeSlugs(html).firstOrNull()
                 if (first != null && first != slug) return fetchVideo(first, depth + 1)
@@ -346,7 +335,6 @@ class HStreamSource(
         return video
     }
 
-    /** Returns null when the CSRF check fails, so the caller can refresh the token. */
     private fun postPlayer(episodeId: String, token: String?): HStreamPlayerDto? {
         val request = Request.Builder()
             .url(baseUrl.toHttpUrl().newBuilder().addPathSegment("player").addPathSegment("api").build())
@@ -382,10 +370,6 @@ class HStreamSource(
         return StreamTarget(server = server, path = path)
     }
 
-    /**
-     * The site's 1080p/2160p renditions are separate AV1 DASH manifests. Only offer them
-     * when the device actually has an AV1 decoder; the 720p rendition is always H.264 MP4.
-     */
     private fun qualityVariants(target: StreamTarget, player: HStreamPlayerDto): List<VideoVariant> = buildList {
         if (av1Supported()) {
             if (player.interpolatedUhd == 1) {
@@ -400,7 +384,6 @@ class HStreamSource(
         add(VideoVariant("720p", target.url("x264.720p.mp4"), StreamingType.PROGRESSIVE))
     }
 
-    /** DASH manifest is a couple of KB and the only place the API exposes the runtime. */
     private fun fetchDurationMs(manifestUrl: String): Long = runCatching {
         val xml = getText(
             url = manifestUrl.toHttpUrl(),
@@ -413,17 +396,12 @@ class HStreamSource(
     private fun feedOrder(feed: Feed): String = when (feed) {
         Feed.LATEST -> "recently-uploaded"
         Feed.POPULAR -> "view-count"
-        // The API has no trending window; the site's newest releases are the closest feed.
         Feed.TRENDING -> "recently-released"
     }
 
     private fun coverUrl(seriesSlug: String, episode: Int): String =
         "$baseUrl/images/hentai/$seriesSlug/cover-ep-$episode.webp"
 
-    /**
-     * The Home genre tab carries the display label; the search filter expects the slug the
-     * site derives from it (`Big Boobs` -> `big-boobs`).
-     */
     private fun tagSlug(label: String): String = label
         .trim()
         .lowercase(Locale.ROOT)
@@ -496,7 +474,6 @@ class HStreamSource(
 
     private data class CachedSlugs(val slugs: List<String>, val fetchedAtMs: Long)
 
-    /** Keeps the Laravel session cookie that the CSRF token belongs to. */
     private class MemoryCookieJar : CookieJar {
         private val cookies = LinkedHashMap<String, Cookie>()
 

@@ -9,7 +9,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-// System font keeps the APK small and text crisp on low-end devices.
 val HentaiTypography = Typography(
     titleLarge = TextStyle(
         fontFamily = FontFamily.Default,

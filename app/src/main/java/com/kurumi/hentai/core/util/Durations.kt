@@ -2,7 +2,6 @@ package com.kurumi.hentai.core.util
 
 import java.time.Duration
 
-/** "19:26" -> 1_166_000, "1:02:03" -> 3_723_000. Returns 0 when unparseable. */
 fun parseClockDuration(raw: String?): Long {
     val parts = raw?.trim()?.takeIf { it.isNotEmpty() }?.split(':') ?: return 0L
     if (parts.size !in 2..3) return 0L
@@ -13,6 +12,5 @@ fun parseClockDuration(raw: String?): Long {
     }
 }
 
-/** ISO-8601 duration ("PT19M26S") to milliseconds; 0 when absent or invalid. */
 fun parseIsoDuration(raw: String?): Long =
     raw?.let { value -> runCatching { Duration.parse(value).toMillis() }.getOrNull() } ?: 0L

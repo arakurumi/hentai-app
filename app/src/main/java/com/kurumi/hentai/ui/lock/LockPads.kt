@@ -38,7 +38,6 @@ import kotlin.math.min
 
 private const val PIN_LENGTH = 4
 
-/** Four-digit keypad. Calls [onComplete] as soon as the fourth digit lands. */
 @Composable
 fun PinPad(
     onComplete: (String) -> Unit,
@@ -118,10 +117,6 @@ private fun KeyButton(label: String, enabled: Boolean, onClick: () -> Unit) {
     }
 }
 
-/**
- * 3x3 pattern grid. Connects every dot the finger passes over and submits once at least four
- * dots are used, the same rule Android's own pattern lock applies.
- */
 @Composable
 fun PatternPad(
     onComplete: (List<Int>) -> Unit,
@@ -217,7 +212,6 @@ fun PatternPad(
     }
 }
 
-/** Nearest dot to [position], or null when the finger is outside every dot's hit circle. */
 private fun cellAt(position: Offset, size: IntSize): Int? {
     val step = min(size.width, size.height) / 3f
     if (step <= 0f) return null

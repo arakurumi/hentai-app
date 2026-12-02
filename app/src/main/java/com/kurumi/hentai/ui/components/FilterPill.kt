@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-/** Compact selectable chip used for feeds and categories. */
 @Composable
 fun FilterPill(
     text: String,

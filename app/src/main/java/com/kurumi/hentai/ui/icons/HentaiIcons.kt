@@ -6,10 +6,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 
-/**
- * Hand-picked 24dp icons. Keeping a dozen vectors in code instead of pulling in
- * the whole material-icons-extended artifact saves several hundred KB.
- */
 object HentaiIcons {
 
     val Home: ImageVector by lazy {
@@ -61,7 +57,6 @@ object HentaiIcons {
     val Play: ImageVector by lazy { icon("Play", "M8,5v14l11,-7z") }
     val Pause: ImageVector by lazy { icon("Pause", "M6,19h4V5H6v14zM14,5v14h4V5h-4z") }
 
-    /** Heavier play/pause shapes for the borderless centre button. */
     val PlayBold: ImageVector by lazy { icon("PlayBold", "M6,4v16l14,-8z") }
     val PauseBold: ImageVector by lazy { icon("PauseBold", "M4,4h6v16H4zM14,4h6v16h-6z") }
     val Rewind: ImageVector by lazy {

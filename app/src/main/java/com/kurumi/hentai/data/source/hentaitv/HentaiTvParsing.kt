@@ -34,7 +34,6 @@ internal fun absoluteHentaiTvUrl(path: String?): String? {
     }
 }
 
-/** Maps one catalogue row; returns null for blocked or unusable entries. */
 internal fun HentaiTvVideoDto.toDomain(genreNames: Set<String> = emptySet()): Video? {
     val siteSlug = slug.ifBlank { id }.trim()
     if (siteSlug.isEmpty()) return null
@@ -46,7 +45,6 @@ internal fun HentaiTvVideoDto.toDomain(genreNames: Set<String> = emptySet()): Vi
 
     val category = allTags.firstOrNull { it in genreNames } ?: allTags.firstOrNull() ?: "Hentai"
     val displayTitle = title.ifBlank { "Untitled" }.let { base ->
-        // The site groups an episode under its series title but labels the card "Title · EP n".
         val number = ep?.takeIf { it > 0 }
         if (number == null || base.contains("Episode $number", ignoreCase = true)) {
             base
@@ -70,10 +68,7 @@ internal fun HentaiTvVideoDto.toDomain(genreNames: Set<String> = emptySet()): Vi
     )
 }
 
-/** Extracts the SSR genre list from the browse flight payload. */
 internal fun parseHentaiTvGenres(rscPayload: String): List<HentaiTvGenreDto> {
-    // The payload also contains `initialFilters.genres: []`; try every occurrence until a
-    // populated array parses successfully.
     var searchFrom = 0
     while (true) {
         val keyIndex = rscPayload.indexOf("\"genres\":", searchFrom)
@@ -95,7 +90,6 @@ private val ldJsonRegex = Regex(
     RegexOption.DOT_MATCHES_ALL,
 )
 
-/** Reads schema.org VideoObject data from a watch page. */
 internal fun parseJsonLdVideo(
     html: String,
     slug: String,
@@ -157,7 +151,6 @@ private fun JsonObject.stringList(key: String): List<String> = when (val value =
     else -> emptyList()
 }
 
-/** String-aware bracket matcher used to cut JSON out of a flight payload. */
 private fun endOfJsonContainer(text: String, start: Int, open: Char, close: Char): Int? {
     var depth = 0
     var inString = false

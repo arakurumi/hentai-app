@@ -25,10 +25,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.kurumi.hentai.R
 
-/**
- * One-time age assurance gate. Persisted in DataStore, so it is asked once per
- * install and no personal data is collected.
- */
 @Composable
 fun AgeGateScreen(onConfirm: () -> Unit, onExit: () -> Unit) {
     Column(

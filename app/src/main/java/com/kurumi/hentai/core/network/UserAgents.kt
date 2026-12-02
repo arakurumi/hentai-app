@@ -1,10 +1,5 @@
 package com.kurumi.hentai.core.network
 
-/**
- * Browser user agents shared by the catalogue sources. The upstream endpoints serve their
- * normal HTML/JSON to a browser and may reject the default client agent, so requests identify
- * as Chrome.
- */
 object UserAgents {
 
     const val DESKTOP: String =
