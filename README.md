@@ -1,61 +1,55 @@
-# Hentai
+<h1 align="center">Hentai</h1>
 
-**A native Android client for adult anime streaming, built with Kotlin, Jetpack Compose and Media3.**
+<p align="center"><strong>A native Android client for adult anime streaming, built with Kotlin, Jetpack Compose and Media3.</strong></p>
 
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
-[![Media3](https://img.shields.io/badge/Media3-ExoPlayer-FF6D00)](https://developer.android.com/media/media3)
-[![minSdk](https://img.shields.io/badge/minSdk-26-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
-[![Version](https://img.shields.io/badge/version-1.0.0-E91E63)](../../releases)
+<p align="center">
+  <a href="https://kotlinlang.org"><img src="https://img.shields.io/badge/Kotlin-2.5.0-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin 2.5.0"></a>
+  <a href="https://developer.android.com/jetpack/compose"><img src="https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white" alt="Jetpack Compose Material 3"></a>
+  <a href="https://developer.android.com/media/media3"><img src="https://img.shields.io/badge/Media3-ExoPlayer-FF6D00" alt="Media3 ExoPlayer"></a>
+  <a href="https://developer.android.com"><img src="https://img.shields.io/badge/minSdk-26-3DDC84?logo=android&logoColor=white" alt="minSdk 26"></a>
+  <a href="../../releases"><img src="https://img.shields.io/badge/version-1.0.0-E91E63" alt="version 1.0.0"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/License-GPLv3-blue.svg" alt="License: GPL v3"></a>
+</p>
 
-Hentai is a focused, lightweight streaming client: browse a two-column catalogue, open a title,
-watch natively, and pick up where you left off. Three sources ship built in — **Hanime**,
-**Hentai TV** (the default) and **HStream** — behind one Material 3 UI with light and dark themes.
+<p align="center">Hentai is a focused, lightweight streaming client: browse a two-column catalogue, open a title,<br>
+watch natively, and pick up where you left off. Three sources ship built in — <strong>Hanime</strong>,<br>
+<strong>Hentai TV</strong> (the default) and <strong>HStream</strong> — behind one Material 3 UI with light and dark themes.</p>
 
-> **18+ only.** The app is intended for adults and shows adult animated content.
->
-> **Not affiliated** with Hanime, Hentai TV, HStream or any studio. The app hosts no media: it
-> reads the sites' public endpoints and plays their own streams/players. All content and
-> trademarks belong to their respective owners.
+<p align="center"><strong>18+ only.</strong> The app is intended for adults and shows adult animated content.<br>
+<strong>Not affiliated</strong> with Hanime, Hentai TV, HStream or any studio. The app hosts no media: it reads the<br>
+sites' public endpoints and plays their own streams and players. All content and trademarks belong to<br>
+their respective owners.</p>
 
 ---
 
 ## Contents
 
-- [Download](#download)
-- [Highlights](#highlights)
-- [Screens](#screens)
-- [Player](#player)
-- [Sources](#sources)
-- [Privacy and safety](#privacy-and-safety)
-- [Performance](#performance)
-- [Build from source](#build-from-source)
+- [Features](#features)
+  - [Screens](#screens)
+  - [Player](#player)
+  - [Sources](#sources)
+  - [Privacy and safety](#privacy-and-safety)
+  - [Performance](#performance)
 - [Architecture](#architecture)
-- [Source API contracts](#source-api-contracts)
-- [Tests](#tests)
-- [Continuous integration](#continuous-integration)
-- [Project status](#project-status)
+  - [Source API contracts](#source-api-contracts)
+- [Repository structure](#repository-structure)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Quick Start](#quick-start)
+- [Development](#development)
+- [Testing](#testing)
+- [Building](#building)
+- [Usage examples](#usage-examples)
+- [Deployment](#deployment)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
 - [Disclaimer](#disclaimer)
 - [License](#license)
 
 ---
 
-## Download
-
-Signed APKs are attached to [Releases](../../releases/latest).
-
-```bash
-adb install -r hentai-v1.0.0.apk
-```
-
-Or copy the APK to the device and allow installs from that source. The app requires **Android 8.0
-(API 26)** or newer.
-
-The application id is `com.kurumi.hentai`. A build signed with a different key — including early
-development builds — is treated as a separate app and must be uninstalled first; uninstalling
-clears local favourites and history.
-
-## Highlights
+## Features
 
 - **Native, adaptive player** — Media3 ExoPlayer with HLS, DASH and progressive MP4, a custom
   YouTube-style control layer, tap-to-seek and a lock screen.
@@ -68,13 +62,12 @@ clears local favourites and history.
 - **Privacy controls** — anonymous mode, a PIN/pattern app lock and a one-time 18+ gate.
 - **Small release** — around **2.9 MB**, R8-minified, resource-shrunk and signed v2 + v3.
 
----
+### Screens
 
-## Screens
+Five bottom tabs: **Home · Search · Favorites · History · Settings**, plus a detail screen and the
+full-screen player.
 
-Five bottom tabs: **Home · Search · Favorites · History · Settings**.
-
-### Home
+#### Home
 
 - Branded header with the app logo and the **Hentai** wordmark.
 - **Hero carousel** of the five latest titles, with centred content, paging dots and gentle
@@ -87,45 +80,52 @@ Five bottom tabs: **Home · Search · Favorites · History · Settings**.
 - Skeleton placeholders that mirror the real hero, tabs and cards while the catalogue loads.
 - Incremental pagination from the source's own page metadata.
 
-### Search
+#### Search
 
 - Debounced (320 ms) title search with a compact result grid.
 - Loading, empty, no-results and error states.
 - Hentai TV queries its `/api/search`; Hanime and HStream filter their cached catalogues
   locally.
 
-### Favorites
+#### Favorites
 
 - Local-only favourites grid with per-item removal and a confirmed *Clear all*.
 - In anonymous mode the **tab stays**, but the grid is replaced by the anonymous-mode notice —
   no saved list, no count, no clear button. Data is hidden, not deleted.
 
-### History
+#### History
 
 - Local watch history with a progress overlay and per-item removal.
 - Anonymous mode shows the same notice and stops new entries at the repository layer.
 
-### Settings
+#### Detail
+
+- 16:9 backdrop with back and heart overlays, plus quality and duration tags.
+- Title, then a meta line of category and view count (each shown only when the source
+  reports it), then a full-width **Play** button that becomes **Resume from 12:34** when a saved
+  position exists.
+- The description when the source provides one, a *Published …* date, and a **More like this**
+  horizontal row of related titles.
+
+#### Settings
 
 - **Theme** — System / Dark / Light, applied immediately. The player is always dark.
 - **Anonymous mode** — no history writes and Favorites hidden; searches are never persisted.
   Continue watching still shows the history already on the device.
 - **App lock** — optional 4-digit PIN or 3×3 pattern. Only a salted PBKDF2 hash is stored; the
   app re-locks whenever it leaves the foreground.
-- **Sources** — plugin list generated from the registry in alphabetical order (**Hanime**,
-  **Hentai TV**, **HStream**), with Hentai TV as the default.
+- **Sources** — plugin list generated from the registry (**Hanime**, **Hentai TV**, **HStream**),
+  with Hentai TV as the default.
 - **About** — app name and version.
 
----
-
-## Player
+### Player
 
 The player is a dedicated full-screen Activity that opens in locked landscape and starts
 playing immediately when opened from the detail screen. A single tap shows or hides the
 controls; they auto-hide after 3.2 seconds while playback continues. A double tap on the left
 or right third of the video seeks 10 seconds back or forward and shows a short side hint.
 
-### Layout
+#### Layout
 
 - **Top bar** — back, title, and a lock button at the right.
 - **Centre** — spaced rewind 10 s, play/pause and forward 10 s controls. The seek controls show
@@ -138,13 +138,13 @@ or right third of the video seeks 10 seconds back or forward and shows a short s
   preview and a buffered range underneath. Releasing commits the seek.
 - **Settings menu** — compact rows showing the current value:
   - **Quality** — Auto or a specific rendition.
-  - **Speed** — 0.5× to 2×.
+  - **Speed** — 0.5× to 2× (0.5, 0.75, 1, 1.25, 1.5, 2).
   - **Subtitle** — Off or a track (only when the stream exposes text tracks).
 - **Lock** — the top-right lock button hides every control. While locked, taps do nothing
   except reveal a small unlock button for 3 seconds. Volume is handled by the device, so the
   player intentionally has no volume slider.
 
-### Playback
+#### Playback
 
 - HLS, DASH and progressive HTTP through Media3 ExoPlayer.
 - Playback starts as soon as the screen opens; there is no second play press.
@@ -154,7 +154,7 @@ or right third of the video seeks 10 seconds back or forward and shows a short s
 - Exponential retry (1 s → 2 s → 4 s, three attempts) before showing a manual retry surface.
 - The player is created once, survives rotation and is released with the screen.
 
-### Embed playback (Hentai TV, Hanime)
+#### Embed playback (Hentai TV, Hanime)
 
 Neither site exposes a bare stream URL the app may use, so playback stays on their own players in
 locked-down WebViews:
@@ -181,9 +181,7 @@ locked-down WebViews:
 App-level quality, subtitle and resume controls are unavailable inside the embed — that is the
 trade-off of the site's protected player.
 
----
-
-## Sources
+### Sources
 
 Each backend is a self-contained **source plugin**, selected in **Settings → Sources** and
 persisted in DataStore. Settings renders whatever the registry exposes, so no backend is
@@ -195,7 +193,7 @@ hard-coded in the UI.
 | **Hentai TV** (default) | Live JSON endpoints: browse, search, genres and schema.org details | `nhplayer` embed in a locked-down WebView |
 | **HStream** | `/v1/hentai-list` API plus SSR listings for Popular/Trending and genres | Native ExoPlayer from the player API; no embed |
 
-### HStream quality
+#### HStream quality
 
 HStream stores each rendition as a separate manifest rather than one adaptive stream:
 
@@ -212,9 +210,7 @@ The 48 fps variants appear only when the episode has them. The app checks
 1080p/2160p. The highest supported rendition is the default; choosing another quality reloads
 that rendition at the current position, so expect a short buffer.
 
----
-
-## Privacy and safety
+### Privacy and safety
 
 - **18+ gate** — a one-time confirmation stored in DataStore before any content is shown.
 - **Local-only library** — Room tables for favourites and history; no account, sync or
@@ -224,12 +220,11 @@ that rendition at the current position, so expect a short buffer.
   Favorites list are hidden behind the same notice.
 - **App lock** — salted PBKDF2 hash only; the code itself is never stored.
 - **Transport** — cleartext HTTP is disabled; streams must be HTTPS.
+- **Backup** — `allowBackup` is off, so the local library is not copied off the device.
 - **Scope** — the app reads the owners' public endpoints and plays through the site's own
   player where required. It does not extract, proxy or replay protected embed stream URLs.
 
----
-
-## Performance
+### Performance
 
 - One shared OkHttp client and connection pool for API, images and video (10 s dial, 20 s
   read/write, no `callTimeout` so long-lived streams are not aborted).
@@ -250,43 +245,7 @@ that rendition at the current position, so expect a short buffer.
 | Build | Size |
 |---|---|
 | `app-release.apk` (R8 + shrinkResources, signed v2 + v3) | **2.9 MB** |
-| `app-debug.apk` | 17 MB (unminified tooling) |
-
----
-
-## Build from source
-
-Requirements: **JDK 17** and an Android SDK with **platform 37.2** and **build-tools 37.0.0**.
-Point Gradle at the SDK with `ANDROID_HOME` or a `local.properties` file:
-
-```properties
-sdk.dir=/path/to/android-sdk
-```
-
-```bash
-./gradlew :app:assembleDebug      # debug build
-./gradlew :app:testDebugUnitTest  # 56 JVM tests
-./gradlew :app:assembleRelease    # minified, shrunk, signed release
-```
-
-The release APK is written to `app/build/outputs/apk/release/app-release.apk`.
-
-### Local release signing
-
-Release builds pick up signing from an optional, git-ignored `keystore.properties` in the
-project root:
-
-```properties
-storeFile=/absolute/path/to/release.jks
-storePassword=…
-keyAlias=…
-keyPassword=…
-```
-
-Without that file, `assembleRelease` produces an **unsigned** APK that Android will not install.
-Keep the keystore and passwords out of the repository; every update to an installed copy must be
-signed with the same key. CI uses repository secrets instead — see
-[Continuous integration](#continuous-integration).
+| `app-debug.apk` (unminified tooling) | 17 MB |
 
 ---
 
@@ -295,6 +254,16 @@ signed with the same key. CI uses repository secrets instead — see
 MVVM with repositories. ViewModels expose `StateFlow` UI state and repositories return
 `Result<T>`, so Retrofit and Room types never reach composables. The graph is deliberately
 flat: hand-rolled singletons in `ServiceLocator`, no DI framework, no multi-module build.
+
+```mermaid
+graph LR
+    A[Compose screens] --> B[ViewModels]
+    B --> C[Repositories]
+    C --> D[Source plugins]
+    C --> E[Room DAOs]
+    D --> F[Shared OkHttp]
+    C --> G[DataStore]
+```
 
 ```
 app/src/main/java/com/kurumi/hentai/
@@ -331,6 +300,11 @@ app/src/main/java/com/kurumi/hentai/
     └── HentaiApp.kt               nav host + compact bottom bar
 ```
 
+`VideoRepository` caches the active `VideoSource` behind a mutex and rebuilds it only when the
+plugin id (or, for plugins that need one, the base URL) changes. `HistoryRepository` is the
+single choke point where anonymous mode blocks writes, and `ResumePolicy` decides whether a saved
+position is resumed or the title restarts.
+
 ### Adding a source plugin
 
 1. Add a package under `data/source` that implements `VideoSource` (catalogue, search,
@@ -343,11 +317,9 @@ That is the whole change. `VideoRepository` resolves the persisted id lazily, Se
 `SourceRegistry.infos`, and switching sources reloads the Home feed. A plugin can also declare
 `requiresBaseUrl` to show the endpoint editor in Settings.
 
----
+### Source API contracts
 
-## Source API contracts
-
-### Hentai TV
+#### Hentai TV
 
 The app uses the same JSON endpoints as the website:
 
@@ -361,7 +333,7 @@ The app uses the same JSON endpoints as the website:
 Relative poster paths are expanded to absolute URLs. Playback uses the supplied
 `nhplayer.com/v/…` embed.
 
-### Hanime
+#### Hanime
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -375,7 +347,7 @@ AES-encrypted token **and** a signature produced by the site's WASM signer, so t
 deliberately does not resolve direct streams — playback stays in the site's player where that
 handshake already runs.
 
-### HStream
+#### HStream
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -392,7 +364,200 @@ The response points at a storage path on one of several stream domains; the app 
 
 ---
 
-## Tests
+## Repository structure
+
+```
+.
+├── .github/workflows/
+│   ├── build.yml                 tests + debug APK on push and pull requests
+│   └── release.yml               signed release on v* tags
+├── app/
+│   ├── build.gradle.kts          SDK levels, signing config, R8, dependencies
+│   ├── proguard-rules.pro        keep rules for serialization, Retrofit and Room
+│   └── src/
+│       ├── main/
+│       │   ├── AndroidManifest.xml
+│       │   ├── baseline-prof.txt  baseline profile compiled into the release APK
+│       │   ├── java/com/kurumi/hentai/   source tree (see Architecture above)
+│       │   └── res/               English strings, themes, launcher and brand assets
+│       └── test/java/com/kurumi/hentai/  56 JVM tests
+├── gradle/
+│   ├── libs.versions.toml        the single version catalog
+│   └── wrapper/                  Gradle 9.9.3 wrapper (jar + properties)
+├── build.gradle.kts              root build: plugin aliases applied `false`
+├── settings.gradle.kts           repositories and the `:app` module
+├── gradle.properties             Gradle/Kotlin flags, heap size, configuration cache
+├── gradlew / gradlew.bat
+├── local.properties              SDK path (git-ignored)
+├── keystore.properties           optional release signing (git-ignored)
+├── LICENSE.md
+└── README.md
+```
+
+There are no Compose UI/instrumented tests, no custom lint, detekt, ktlint or spotless
+configuration, and no Gradle convention plugins: the module's build script states everything.
+
+---
+
+## Prerequisites
+
+| Requirement | Version | Notes |
+|---|---|---|
+| JDK | **17** | `compileOptions` and the Kotlin `jvmTarget` are both 17 |
+| Android SDK platform | **37.2** | `compileSdk = 37`, `compileSdkMinor = 2` |
+| Android build-tools | **37.0.0** | used by CI and by `apksigner` |
+| Gradle | **9.9.3** | supplied by the checked-in wrapper — no local install needed |
+| Device / emulator | **Android 8.0 (API 26)** | `minSdk = 26`, `targetSdk = 37` |
+
+Everything else (AGP 9.5.3, Kotlin 2.5.0, KSP 2.3.14, Compose BOM, Media3, Room, Retrofit,
+OkHttp, Coil) is resolved from `gradle/libs.versions.toml`; there is no other toolchain to
+install.
+
+---
+
+## Installation
+
+### From a release
+
+Signed APKs are attached to [Releases](../../releases/latest):
+
+```bash
+adb install -r hentai-v1.0.0.apk
+```
+
+The app requires **Android 8.0 (API 26)** or newer. The application id is `com.kurumi.hentai`;
+a build signed with a different key — including early development builds — is treated as a
+separate app and must be uninstalled first, which clears local favourites and history.
+
+### From source
+
+Point Gradle at the Android SDK with `ANDROID_HOME` or a `local.properties` file in the
+project root:
+
+```properties
+sdk.dir=/path/to/android-sdk
+```
+
+```bash
+./gradlew :app:assembleDebug                                  # debug build
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+On Windows use `gradlew.bat` instead of `./gradlew`. `local.properties` is git-ignored, and
+`./gradlew :app:installDebug` builds and installs in one step on a connected device. Debug
+builds use the application id `com.kurumi.hentai.debug`, so they install alongside a release
+build and keep their own favourites and history.
+
+The release variant is minified and shrunk:
+
+```bash
+./gradlew :app:assembleRelease
+```
+
+It is written to `app/build/outputs/apk/release/app-release.apk`. Without
+`keystore.properties` (see [Configuration](#configuration)) that APK is **unsigned** and Android
+will not install it.
+
+---
+
+## Configuration
+
+### App settings
+
+All settings live in one Preferences DataStore (`hentai_prefs`, app-private, not backed up).
+
+| Key | Type | Default | Purpose |
+|---|---|---|---|
+| `age_verified` | boolean | unset | one-time 18+ gate |
+| `theme_mode` | string | `SYSTEM` | `SYSTEM` / `LIGHT` / `DARK`; the player is always dark |
+| `incognito` | boolean | `false` | anonymous mode: no history writes, Favorites hidden |
+| `source_id` | string | `hentai.tv` | selected source plugin |
+| `api_base_url` | string | empty | endpoint for plugins that declare `requiresBaseUrl` |
+| `app_lock_type` / `app_lock_salt` / `app_lock_hash` | string | empty | PBKDF2 lock credential |
+| `source_mode` | string | — | legacy key; `SITE`, `DEMO`, `API` migrate to `hentai.tv` |
+
+Sources are read through `SourceRegistry`, so the persisted id falls back to the default plugin
+if it is unknown. Switching sources reloads the Home feed; Settings also lets you enter an API
+base URL for plugins that need one.
+
+### Release signing
+
+Release builds pick up signing from an optional, git-ignored `keystore.properties` in the project
+root:
+
+```properties
+storeFile=/absolute/path/to/release.jks
+storePassword=…
+keyAlias=…
+keyPassword=…
+```
+
+Without that file, `assembleRelease` produces an unsigned APK. Keep the keystore and passwords
+out of the repository; every update to an installed copy must be signed with the same key. CI uses
+repository secrets instead — see [Deployment](#deployment).
+
+---
+
+## Quick Start
+
+1. **Install and open** the app. The first screen is the one-time 18+ gate; confirming stores
+   the flag and shows the app shell.
+2. **Home** loads the default source's catalogue — Hentai TV unless you changed it.
+3. **Pick a title** on Home, Search, Favourites or History to open the detail screen with its
+   description, category, view count, play/resume button and *More like this* row.
+4. **Press play.** HStream titles open the native player; Hentai TV and Hanime titles open the
+   site's player in the locked-down WebView.
+5. **Resume later** from *Continue watching* on Home or from **History**; progress is saved on
+   the device.
+6. **Switch catalogues** in **Settings → Sources** if a source is slow or unreachable.
+
+The UI is English only — the module ships a single `en` resource locale.
+
+---
+
+## Development
+
+### Setup
+
+1. Install **JDK 17** and an Android SDK containing platform **37.2** and build-tools **37.0.0**.
+2. Open the project root in Android Studio (or IntelliJ with the Android plugin) and set
+   **Gradle JDK** to 17.
+3. Let Gradle sync. The wrapper downloads Gradle 9.9.3; the version catalog supplies every
+   dependency.
+4. Run the `app` configuration on a device or emulator with API 26 or newer.
+
+`gradle.properties` enables the configuration cache, parallel builds and build caching, with a
+3 GB heap — no extra flags are needed.
+
+### Common commands
+
+| Command | Purpose |
+|---|---|
+| `./gradlew :app:assembleDebug` | debug APK |
+| `./gradlew :app:installDebug` | build and install on the connected device |
+| `./gradlew :app:assembleRelease` | minified, shrunk, signed release (when configured) |
+| `./gradlew :app:testDebugUnitTest` | all 56 JVM tests |
+| `./gradlew :app:testDebugUnitTest --tests "*VideoRepositoryTest"` | one suite |
+| `./gradlew :app:lint` | Android Lint with AGP's default rules |
+
+The repository has no formatter, ktlint or detekt configuration, so match the surrounding style:
+Kotlin official code style, 4-space indents, trailing commas in multi-line argument lists, and
+one type per file in `domain/model`. To add a backend, follow
+[Adding a source plugin](#adding-a-source-plugin).
+
+### Variants
+
+| Variant | Application id | Minified | Notes |
+|---|---|---|---|
+| `debug` | `com.kurumi.hentai.debug` | no | version name suffixed `-debug`, BASIC HTTP logging |
+| `release` | `com.kurumi.hentai` | R8 + `shrinkResources` | signed only when `keystore.properties` exists |
+
+Because the debug build has a different application id, it installs next to a release build and
+keeps its own favourites and history.
+
+---
+
+## Testing
 
 `./gradlew :app:testDebugUnitTest` — **56 JVM tests**, all passing.
 
@@ -411,9 +576,61 @@ The response points at a storage path on one of several stream domains; the app 
 | `HistoryRepositoryTest` | progress writes, sub-second guard, clear, incognito |
 | `SearchViewModelTest` | debounce, reset and result mapping |
 
+The suites use JUnit 4 with `kotlinx-coroutines-test` and stub OkHttp calls, so they need no
+device and touch no network.
+
 ---
 
-## Continuous integration
+## Building
+
+```bash
+./gradlew :app:assembleDebug      # debug build
+./gradlew :app:testDebugUnitTest  # 56 JVM tests
+./gradlew :app:assembleRelease    # minified, shrunk, signed release
+```
+
+| Output | Path |
+|---|---|
+| Debug APK | `app/build/outputs/apk/debug/app-debug.apk` |
+| Release APK | `app/build/outputs/apk/release/app-release.apk` |
+
+The release build also runs the `lintVitalRelease` check, so a fatal lint issue fails it.
+
+---
+
+## Usage examples
+
+**Watch a title.** Home → tap a card → detail → **Play**. HStream plays in the native player;
+Hentai TV and Hanime open the site's player in the app's WebView.
+
+**Resume.** Opening a title with a saved position shows **Resume from 12:34**. Positions under
+3 seconds are ignored, and a title within 8 seconds of the end starts from the beginning.
+
+**Seek and tune playback.** Single tap shows the controls (they hide after 3.2 s). Double tap the
+left or right third to jump ±10 s. The gear offers quality, speed (0.5×–2×) and subtitles.
+
+**Search as you type.** The Search tab queries after a 320 ms pause; Hentai TV searches its API,
+while Hanime and HStream filter their cached catalogues locally.
+
+**Keep something.** Tap the heart on the detail screen; the title appears in **Favorites** and
+stays on the device only.
+
+**Pick up later.** **History** lists what you watched with a progress bar; **Continue watching**
+on Home shows unfinished titles.
+
+**Go quiet.** **Settings → Anonymous mode** stops history writes and hides Favorites without
+deleting anything. **Settings → App lock** adds a PIN or pattern and re-locks when the app leaves
+the foreground.
+
+**Change catalogue.** **Settings → Sources** switches between Hanime, Hentai TV and HStream; the
+Home feed reloads, and the choice is remembered.
+
+**Install an update.** `adb install -r hentai-v1.0.1.apk` — updates must be signed with the same
+key as the installed copy.
+
+---
+
+## Deployment
 
 Both workflows live in `.github/workflows` and run on GitHub-hosted Ubuntu runners with JDK 17,
 plus `platforms;android-37.2` and `build-tools;37.0.0` installed through `sdkmanager`.
@@ -452,15 +669,38 @@ key never lands in the repository or the build output.
 
 ---
 
-## Project status
+## Troubleshooting
 
-`1.0.0` is the first public build.
+| Symptom | Cause and fix |
+|---|---|
+| `SDK location not found` | add `sdk.dir=…` to `local.properties` or export `ANDROID_HOME` |
+| `Unsupported class file major version` | Gradle is running on a JDK newer or older than 17; set **Gradle JDK** to 17 |
+| `Failed to find target with hash string 'android-37.2'` | install it with `sdkmanager "platforms;android-37.2" "build-tools;37.0.0"` |
+| `assembleRelease` yields an APK Android refuses to install | it is unsigned — add `keystore.properties` (see [Configuration](#configuration)) |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | an installed copy was signed with a different key; uninstall it first. This clears local favourites and history |
+| Home is empty or shows an error | the source's site is unreachable or changed shape; retry, or pick another catalogue in **Settings → Sources** |
+| `… needs a base URL` message | the selected plugin declares `requiresBaseUrl`; enter its endpoint in **Settings → Sources** |
+| Playback starts, then stalls on HStream | the pick exceeded the device's decoder; choose 1080p or 720p in the Quality menu |
+| Embed player stays black | the device's WebView cannot render the video track; use the browser button to open the same URL in Chrome |
+| `Player failed to load` | three automatic retries already ran; tap retry, or switch sources |
 
-- **Verified** — debug and release builds (R8 full mode, `lintVitalRelease`), all 56 unit tests,
-  APK alignment and signature (v2 + v3), and the live Hentai TV, Hanime and HStream endpoints.
-- **Needs a device pass** — player gestures, lock/unlock, AV1 1080p/2160p switching, hero
-  centring, the anonymous-mode Favorites screen, and hanime.tv playback inside the embed WebView.
-  If a device reports AV1 but fails to play 2160p, pick 1080p or 720p from the Quality menu.
+---
+
+## Contributing
+
+Bug reports and pull requests are welcome. Before opening one:
+
+1. Run `./gradlew :app:testDebugUnitTest` and `./gradlew :app:assembleDebug`; both are what CI
+   runs.
+2. Match the surrounding style — the repository has no formatter or detekt/ktlint setup, so keep
+   the existing conventions.
+3. Add or update tests when the change touches parsing, policies or repositories; the suites are
+   plain JVM tests with stub HTTP calls.
+4. Never commit `local.properties`, `keystore.properties`, a keystore or captured credentials.
+5. Describe what changed and why, and mention any behaviour that needs a device pass.
+
+If a source site changes its endpoints, the fix belongs in that plugin's package
+(parsing and DTOs) plus its suite, not in the UI.
 
 ---
 
@@ -476,5 +716,11 @@ you live. If you are a rights holder and want a source removed, open an issue.
 
 ## License
 
-No license has been declared for this repository. The source is published for reference; all
-rights are reserved by the author.
+Released under the [GNU General Public License v3.0](LICENSE.md). Copyright © 2026 Kurumi.
+
+You may run, study, share and modify the software. If you distribute the program or a modified
+version, you must make the complete corresponding source available under the same license and keep
+the copyright and license notices intact. There is no warranty for this free software.
+
+The license covers this source code only. It does not grant any rights to the content, streams,
+players, trademarks or other material owned by the streaming sites or rights holders.
