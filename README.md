@@ -403,7 +403,7 @@ configuration, and no Gradle convention plugins: the module's build script state
 
 | Requirement | Version | Notes |
 |---|---|---|
-| JDK | **17** | `compileOptions` and the Kotlin `jvmTarget` are both 17 |
+| JDK | **25** | `compileOptions` and the Kotlin `jvmTarget` are both 25 |
 | Android SDK platform | **37.2** | `compileSdk = 37`, `compileSdkMinor = 2` |
 | Android build-tools | **37.0.0** | used by CI and by `apksigner` |
 | Gradle | **9.9.3** | supplied by the checked-in wrapper — no local install needed |
@@ -519,9 +519,9 @@ The UI is English only — the module ships a single `en` resource locale.
 
 ### Setup
 
-1. Install **JDK 17** and an Android SDK containing platform **37.2** and build-tools **37.0.0**.
+1. Install **JDK 25** and an Android SDK containing platform **37.2** and build-tools **37.0.0**.
 2. Open the project root in Android Studio (or IntelliJ with the Android plugin) and set
-   **Gradle JDK** to 17.
+   **Gradle JDK** to 25.
 3. Let Gradle sync. The wrapper downloads Gradle 9.9.3; the version catalog supplies every
    dependency.
 4. Run the `app` configuration on a device or emulator with API 26 or newer.
@@ -632,7 +632,7 @@ key as the installed copy.
 
 ## Deployment
 
-Both workflows live in `.github/workflows` and run on GitHub-hosted Ubuntu runners with JDK 17,
+Both workflows live in `.github/workflows` and run on GitHub-hosted Ubuntu runners with JDK 25,
 plus `platforms;android-37.2` and `build-tools;37.0.0` installed through `sdkmanager`.
 
 | Workflow | Trigger | What it does |
@@ -674,7 +674,7 @@ key never lands in the repository or the build output.
 | Symptom | Cause and fix |
 |---|---|
 | `SDK location not found` | add `sdk.dir=…` to `local.properties` or export `ANDROID_HOME` |
-| `Unsupported class file major version` | Gradle is running on a JDK newer or older than 17; set **Gradle JDK** to 17 |
+| `Unsupported class file major version` | Gradle is running on a JDK newer or older than 25; set **Gradle JDK** to 17 |
 | `Failed to find target with hash string 'android-37.2'` | install it with `sdkmanager "platforms;android-37.2" "build-tools;37.0.0"` |
 | `assembleRelease` yields an APK Android refuses to install | it is unsigned — add `keystore.properties` (see [Configuration](#configuration)) |
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | an installed copy was signed with a different key; uninstall it first. This clears local favourites and history |

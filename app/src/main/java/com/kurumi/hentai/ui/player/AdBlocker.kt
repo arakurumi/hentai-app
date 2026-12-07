@@ -1,7 +1,7 @@
 package com.kurumi.hentai.ui.player
 
-import android.net.Uri
 import android.webkit.WebResourceResponse
+import androidx.core.net.toUri
 import java.io.ByteArrayInputStream
 import java.util.Locale
 
@@ -40,7 +40,7 @@ internal object AdBlocker {
     )
 
     fun shouldBlock(rawUrl: String): Boolean {
-        val host = runCatching { Uri.parse(rawUrl).host?.lowercase(Locale.ROOT) }.getOrNull()
+        val host = runCatching { rawUrl.toUri().host?.lowercase(Locale.ROOT) }.getOrNull()
             ?: return false
         return blockedHosts.any { blocked -> host == blocked || host.endsWith(".$blocked") }
     }

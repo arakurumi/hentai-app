@@ -22,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -46,7 +47,7 @@ fun AppLockGate(credential: AppLockCredential, onUnlocked: () -> Unit) {
     val scope = rememberCoroutineScope()
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
-    var clearSignal by remember { mutableStateOf(0) }
+    var clearSignal by remember { mutableIntStateOf(0) }
 
     val wrongCode = stringResource(R.string.lock_error_wrong_code)
     val gateSubtitle = if (credential.type == LockType.PATTERN) {
@@ -107,7 +108,7 @@ fun AppLockSetupScreen(
     var first by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
-    var clearSignal by remember { mutableStateOf(0) }
+    var clearSignal by remember { mutableIntStateOf(0) }
 
     val wrongCode = stringResource(R.string.lock_error_wrong_code)
     val mismatch = stringResource(R.string.lock_error_mismatch)

@@ -123,6 +123,8 @@ class PlayerViewModel(
                 )
             }
             when (playbackState) {
+                Player.STATE_IDLE, Player.STATE_BUFFERING -> Unit
+
                 Player.STATE_READY -> {
                     retryAttempt = 0
                     _state.update { it.copy(error = null) }
@@ -308,7 +310,6 @@ class PlayerViewModel(
         tickerJob?.cancel()
         player.removeListener(listener)
         player.release()
-        super.onCleared()
     }
 
     private fun currentDuration(): Long =

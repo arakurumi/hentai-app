@@ -7,7 +7,6 @@ import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
-import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.view.Gravity
@@ -29,6 +28,8 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.core.net.toUri
+import androidx.core.view.isVisible
 import com.kurumi.hentai.R
 import java.util.Locale
 
@@ -48,11 +49,11 @@ class EmbedPlayerController(
 
     private val allowedHosts: Set<String> = buildSet {
         addAll(KnownPlayerHosts)
-        Uri.parse(url).host?.lowercase(Locale.ROOT)?.let(::add)
+        url.toUri().host?.lowercase(Locale.ROOT)?.let(::add)
     }
 
     private val playerScript: String =
-        if (Uri.parse(url).host?.lowercase(Locale.ROOT)?.endsWith("hanime.tv") == true) {
+        if (url.toUri().host?.lowercase(Locale.ROOT)?.endsWith("hanime.tv") == true) {
             HANIME_PLAYER_JS
         } else {
             CLEAN_PLAYER_JS
@@ -275,7 +276,7 @@ class EmbedPlayerController(
     }
 
     private fun toggleControls() {
-        if (topBar.visibility == View.VISIBLE) {
+        if (topBar.isVisible) {
             handler.removeCallbacks(hideControls)
             topBar.animate()
                 .alpha(0f)
@@ -289,7 +290,7 @@ class EmbedPlayerController(
 
     private fun openInBrowser() {
         runCatching {
-            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+            activity.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
         }
     }
 
@@ -351,7 +352,7 @@ private fun isAllowedPlayerUrl(raw: String?, allowedHosts: Set<String>): Boolean
     if (value.startsWith("about:") || value.startsWith("data:") || value.startsWith("blob:") || value.isBlank()) {
         return true
     }
-    val host = runCatching { Uri.parse(value).host?.lowercase(Locale.ROOT) }.getOrNull() ?: return false
+    val host = runCatching { value.toUri().host?.lowercase(Locale.ROOT) }.getOrNull() ?: return false
     return allowedHosts.any { allowed -> host == allowed || host.endsWith(".$allowed") }
 }
 
